@@ -41,4 +41,130 @@ h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 30px}
 .st div:hover,.sk:hover,.rc:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 0 30px rgba(140,107,255,.35)}
 .sk h4,.rc h4{margin:0 0 12px}.rc ul{margin:0;padding-left:18px;color:var(--m)}
 .stack{position:relative;width:min(370px,100%);height:450px;margin:0 auto 44px}
-.sc{position:absolute;inset:0;background:var(--s);bo
+.sc{position:absolute;inset:0;background:var(--s);border:1px solid var(--bd);border-radius:24px;overflow:hidden;touch-action:pan-y;user-select:none;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.sc.top{cursor:grab}
+.thumb{height:210px;position:relative;background:#000}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+.thumb em{position:absolute;top:14px;right:14px;font-style:normal;font-size:.78rem;background:rgba(0,0,0,.55);padding:3px 11px;border-radius:999px}
+.body{padding:14px 22px 22px}.body h3{margin:0 0 6px}.body p{margin:0 0 14px;color:var(--m);font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags span{font-size:.74rem;padding:3px 11px;border-radius:999px;color:var(--b);border:1px solid var(--bd)}
+.gh{font-weight:700;color:var(--a)}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:14px}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--s);color:var(--t);font-size:1.1rem;cursor:pointer}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bd)}.dot.on{background:var(--b);width:26px;border-radius:6px}
+.hint{text-align:center;color:var(--m);font-size:.85rem;margin-top:14px}
+.ov{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,3,12,.75);backdrop-filter:blur(8px)}
+.md,.zm{position:relative;width:min(580px,100%);max-height:88vh;overflow:auto;border-radius:24px;background:var(--s);border:1px solid var(--bd)}
+.md>img{width:100%;height:220px;object-fit:cover;object-position:top;display:block}
+.x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:1.4rem;cursor:pointer}
+.mb{padding:20px 26px 28px}.mb h3{margin:8px 0}.mb p{color:var(--m)}
+.rv{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:start}
+.paper{border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 0 50px rgba(140,107,255,.3)}
+.paper img,.zm img{width:100%;display:block}.zm{width:min(900px,100%);background:#fff}
+.contact{text-align:center}.contact .btns,.contact .soc{justify-content:center}.contact p{color:var(--m)}
+footer{text-align:center;padding:26px;color:var(--m);font-size:.85rem;border-top:1px solid var(--bd)}
+@media(max-width:760px){.hero,.rv{grid-template-columns:1fr;text-align:center}.hero p{margin:auto}.btns,.soc{justify-content:center}.pic{order:-1;width:min(240px,64vw)}nav div{gap:12px;font-size:.8rem}}
+</style></head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const {useState,useRef,useEffect}=React,h=React.createElement;
+const GH="https://github.com/diksh648",LI="https://www.linkedin.com/in/diksha-sharma-b41197361/",MAIL="mailto:sharmaaddiksha@gmail.com";
+const IMG={me:"images/me.jpg",room:"images/room.jpg",health:"images/health.jpg",shop:"images/shop.jpg",weather:"images/weather.jpg",resume:"images/resume.jpg"};
+const PROJECTS=[
+{t:'RoomSync',i:IMG.room,g:GH+'/RoomSync',r:'Full Stack Developer',d:'A MERN-stack finder for PGs and hostels with chat, payments and maps.',l:'RoomSync connects people looking for a PG or hostel with the people who list them, with role-based access for both user types.',f:['Real-time chat with Socket.io','Secure payments with Razorpay','OTP email verification via Brevo SMTP','JWT auth and Google Maps API','Backend on Render, frontend on Vercel'],tags:['MERN','Socket.io','JWT','Razorpay']},
+{t:'HealthChatbot',i:IMG.health,g:GH+'/Health-Chatbot',r:'AI/ML Developer',d:'An AI chatbot that answers everyday health questions.',l:'A conversational assistant that answers general health questions in plain language with step-by-step suggestions.',f:['Chat interface built with Streamlit','LLM integration through LangChain','Structured, step-by-step answers'],tags:['Python','Streamlit','LangChain','LLM']},
+{t:'ShopEasy E-Commerce',i:IMG.shop,g:GH,r:'Frontend Developer',d:'A responsive storefront with a product grid and slide-in cart.',l:'A responsive e-commerce storefront with a sale banner, featured products and a slide-in cart.',f:['Product browsing and listing','Cart with quantity controls and live total','Flexbox/Grid layout'],tags:['HTML5','CSS3','JavaScript']},
+{t:'Weather Forecast',i:IMG.weather,g:GH,r:'Frontend Developer',d:'A real-time weather app with a 5-day forecast.',l:'A real-time weather app with a glass-style interface. Search any city; Ghaziabad shows by default.',f:['Live data from OpenWeatherMap API','Wind, humidity, feels-like and pressure cards','5-day forecast strip'],tags:['JavaScript','OpenWeatherMap','CSS3']}];
+const SKILLS=["React","JavaScript","TypeScript","Node.js","Express","MongoDB","Spring Boot","Python","Machine Learning","DSA","Git & GitHub"];
+const GROUPS=[['Languages',['Java','Python','JavaScript','TypeScript','C++','SQL']],['Full Stack',['React','Node.js','Express.js','MongoDB','REST APIs','Socket.io','JWT Auth','HTML5','CSS3']],['AI / ML',['LangChain','LangGraph','TensorFlow','PyTorch','OpenCV','Pandas','NumPy','LLMs','RAG']],['Databases & Tools',['PostgreSQL','MySQL','Git','GitHub','Render','Vercel','Postman']],['Core CS',['DSA','OOP','DBMS','Operating Systems']]];
+const STATS=[['6','Languages'],['5','Projects built'],['2','HackerRank Gold badges'],['2028','Graduating']];
+const ROLES=["Full Stack Developer","AI Engineer","Problem Solver"];
+const Social=()=>h("div",{className:"soc"},
+  h("a",{href:GH,target:"_blank",rel:"noopener"},"GH"),
+  h("a",{href:LI,target:"_blank",rel:"noopener"},"in"),
+  h("a",{href:MAIL},"@"));
+function Typed(){
+  const[s,setS]=useState({r:0,n:0,del:false});
+  useEffect(()=>{const w=ROLES[s.r];let t;
+    if(!s.del&&s.n<w.length)t=setTimeout(()=>setS({...s,n:s.n+1}),85);
+    else if(!s.del)t=setTimeout(()=>setS({...s,del:true}),1400);
+    else if(s.n>0)t=setTimeout(()=>setS({...s,n:s.n-1}),45);
+    else t=setTimeout(()=>setS({r:(s.r+1)%ROLES.length,n:0,del:false}),200);
+    return()=>clearTimeout(t)},[s]);
+  return h("div",{className:"role"},"I’m a "+ROLES[s.r].slice(0,s.n)+"|");
+}
+function Modal({p,close}){
+  useEffect(()=>{const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+  return h('div',{className:'ov',onClick:close},h('div',{className:'md',onClick:e=>e.stopPropagation()},
+    h('img',{src:p.i,alt:p.t}),h('button',{className:'x',onClick:close},'×'),
+    h('div',{className:'mb'},h('b',null,p.r),h('h3',null,p.t),h('p',null,p.l),
+      h('ul',null,p.f.map(x=>h('li',{key:x},x))),
+      h('div',{className:'tags'},p.tags.map(x=>h('span',{key:x},x))),
+      h('a',{className:'btn',href:p.g,target:'_blank',rel:'noopener'},'View on GitHub ↗'))));
+}
+function Projects(){
+  const n=PROJECTS.length;
+  const[o,setO]=useState(0),[d,setD]=useState({x:0,t:false}),[m,setM]=useState(null),sx=useRef(null);
+  const fling=dir=>{setD({x:dir*520,t:true});setTimeout(()=>{setO(v=>(v+(dir>0?1:n-1))%n);setD({x:0,t:false})},300)};
+  const down=e=>{sx.current=e.clientX;e.currentTarget.setPointerCapture(e.pointerId);setD({x:0,t:false})};
+  const move=e=>{if(sx.current!==null)setD({x:e.clientX-sx.current,t:false})};
+  const up=()=>{if(sx.current===null)return;sx.current=null;
+    if(Math.abs(d.x)>90)fling(d.x>0?1:-1);else{setD({x:0,t:true});if(Math.abs(d.x)<6)setM(PROJECTS[o])}};
+  const cards=[2,1,0].filter(k=>k<n).map(k=>{
+    const p=PROJECTS[(o+k)%n],top=k===0;
+    const style=top?{transform:`translateX(${d.x}px) rotate(${d.x/22}deg)`,transition:d.t?"transform .3s":"none",zIndex:10,opacity:Math.max(0,1-Math.abs(d.x)/700)}
+      :{transform:`translateY(${k*18}px) scale(${1-k*.06})`,zIndex:10-k,transition:"transform .3s",filter:`brightness(${1-k*.12})`};
+    const ev=top?{onPointerDown:down,onPointerMove:move,onPointerUp:up,onPointerCancel:up}:{};
+    return h("article",{className:"sc"+(top?" top":""),key:p.t,style,...ev},
+      h("div",{className:"thumb"},h("img",{src:p.i,alt:p.t,draggable:false}),h("em",null,`0${(o+k)%n+1} / 0${n}`)),
+      h("div",{className:"body"},h("h3",null,p.t),h("p",null,p.d),
+        h("div",{className:"tags"},p.tags.map(x=>h("span",{key:x},x))),
+        h("a",{className:"gh",href:p.g,target:"_blank",rel:"noopener",onPointerDown:e=>e.stopPropagation()},"GitHub ↗")));
+  });
+  return h("div",null,h("div",{className:"stack"},cards),
+    h("div",{className:"ctrl"},
+      h("button",{className:"arrow",onClick:()=>fling(-1)},"←"),
+      PROJECTS.map((p,k)=>h("span",{key:k,className:"dot"+(k===o?" on":"")})),
+      h("button",{className:"arrow",onClick:()=>fling(1)},"→")),
+    h("p",{className:"hint"},"Tap a card for details · drag it away for the next one"),
+    m&&h(Modal,{p:m,close:()=>setM(null)}));
+}
+function Resume(){
+  const[z,setZ]=useState(false);
+  return h('div',{className:'rv'},
+    h('div',{className:'paper',onClick:()=>setZ(true)},h('img',{src:IMG.resume,alt:'Resume'})),
+    h('div',{className:'rc'},h('h4',null,'⭐ Achievements'),h('ul',null,
+      ['Earned HackerRank Gold Badges in Java and Python.','Built 3 full-stack and AI projects independently, from design to production hosting.','Consistent competitive programming and DSA practice in Java, Python and C++.'].map(x=>h('li',{key:x},x)))),
+    z&&h('div',{className:'ov',onClick:()=>setZ(false)},h('div',{className:'zm',onClick:e=>e.stopPropagation()},
+      h('button',{className:'x',onClick:()=>setZ(false)},'×'),h('img',{src:IMG.resume,alt:'Resume'}))));
+}
+function App(){
+  return h(React.Fragment,null,
+    h("nav",null,h("b",{className:"glow"},"Diksha.dev"),h("div",null,["About","Skills","Projects","Resume","Contact"].map(x=>h("a",{key:x,href:"#"+x.toLowerCase()},x)))),
+    h("section",{className:"hero"},
+      h("div",null,
+        h("span",null,"👋 Welcome to my portfolio"),
+        h("h1",null,"Hi, I’m ",h("span",{className:"glow"},"Diksha Sharma")),
+        h(Typed),
+        h("p",null,"I build fast, beautiful web apps and intelligent AI-powered products, from polished React interfaces to the APIs and models behind them."),
+        h("div",{className:"btns"},h("a",{className:"btn",href:"#projects"},"View my work"),h("a",{className:"btn o",href:"#contact"},"Contact me")),
+        h(Social)),
+      h("div",{className:"pic"},h("img",{src:IMG.me,alt:"Diksha Sharma"}))),
+    h("section",{id:"about"},h("h2",null,"About ",h("span",{className:"glow"},"me")),
+      h("p",{className:"about"},"I’m a ",h("b",null,"B.Tech Computer Science (AI & ML)")," student at Dr. APJ Abdul Kalam Technical University (class of 2028), based in Ghaziabad, aiming for ",h("b",null,"Full Stack Developer, AI/ML Engineer and Software Engineer")," roles."),
+      h('div',{className:'st'},STATS.map(s=>h('div',{key:s[1]},h('b',{className:'glow'},s[0]),h('small',null,s[1]))))),
+    h("section",{id:"skills"},h("h2",null,"My ",h("span",{className:"glow"},"skills")),
+      h('div',{className:'sg'},GROUPS.map(g=>h('div',{className:'sk',key:g[0]},h('h4',null,g[0]),h('div',{className:'chips'},g[1].map(s=>h('span',{className:'chip',key:s},s))))))),
+    h("section",{id:"projects"},h("h2",null,"Featured ",h("span",{className:"glow"},"projects")),h(Projects)),
+    h("section",{id:"resume"},h("h2",null,"My ",h("span",{className:"glow"},"resume")),h(Resume)),
+    h("section",{className:"contact",id:"contact"},h("h2",null,"Let’s ",h("span",{className:"glow"},"connect")),
+      h("p",null,"Open to internships, collaborations and exciting projects."),
+      h(Social),h("div",{className:"btns"},h("a",{className:"btn",href:MAIL},"sharmaaddiksha@gmail.com"))),
+    h("footer",null,"© 2026 Diksha Sharma · Built with React"));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>
