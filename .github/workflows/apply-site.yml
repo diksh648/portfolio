@@ -1,0 +1,34 @@
+name: apply-site
+
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-site.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace site files
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/site.zip "https://envs.sh/UTMrj0aB.zip"
+          echo "025efd063752d01f954beba65152706e584eb0cdee030667db5a1dbd434ae66d  /tmp/site.zip" | sha256sum -c -
+          rm -rf assets index.html styles.css app.js Diksha_Sharma_Resume.pdf resume.pdf
+          unzip -q -o /tmp/site.zip -d .
+          ls -la
+          ls -la assets assets/fonts
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rebuild eye images at 2.5x with lighter sharpening and match display sizes"
+          git rm -q .github/workflows/apply-site.yml
+          git commit -m "Remove temporary apply-site workflow"
+          git push origin HEAD:main
