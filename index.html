@@ -17,6 +17,15 @@
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        if (!location.hash && window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('intro-on');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="app.js" defer></script>
   <script type="application/ld+json">
   {
@@ -40,6 +49,9 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <!-- Intro curtain -->
+  <div class="intro" id="intro" aria-hidden="true"><span class="intro-word">DIKSHA.</span></div>
 
   <!-- Icon sprite -->
   <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -119,7 +131,7 @@
     <!-- ============================== HERO ============================== -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container">
-        <div class="hero-top reveal">
+        <div class="hero-top hero-el">
           <p class="status">
             <span class="status-dot" aria-hidden="true"></span>
             <span class="status-text"><strong>Available for work</strong><small>Ghaziabad, India</small></span>
@@ -130,12 +142,12 @@
           </p>
         </div>
 
-        <h1 class="hero-title reveal" id="hero-title">
+        <h1 class="hero-title hero-el" id="hero-title">
           <span class="hero-name">Diksha Sharma.</span>
           <span class="hero-role">Full-Stack Dev.</span>
         </h1>
 
-        <figure class="hero-visual reveal" id="heroVisual">
+        <figure class="hero-visual hero-el" id="heroVisual">
           <picture>
             <source srcset="assets/eyes-hero.webp" type="image/webp">
             <img src="assets/eyes-hero.jpg" width="480" height="360" alt="Tight close-up of Diksha Sharma's eyes and eyebrows" fetchpriority="high" decoding="async">
@@ -143,12 +155,12 @@
           <figcaption class="hero-chip"><span class="chip-dot" aria-hidden="true"></span>Diksha Sharma · Ghaziabad, IN</figcaption>
         </figure>
 
-        <div class="hero-sub reveal">
+        <div class="hero-sub hero-el">
           <p class="roles">Full Stack Developer <i aria-hidden="true">·</i> AI/ML Engineer <i aria-hidden="true">·</i> Software Engineer</p>
           <p class="edu">B.Tech CSE (AI &amp; ML) student at RD Engineering College · AKTU. I build web apps end to end and bring LLMs into real products.</p>
         </div>
 
-        <div class="hero-cta reveal">
+        <div class="hero-cta hero-el">
           <a class="btn-main" href="mailto:sharmaaddiksha@gmail.com">
             <span>GET IN TOUCH</span>
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
@@ -159,7 +171,7 @@
           </a>
         </div>
 
-        <div class="stack-marquee reveal" aria-label="Stack I build with">
+        <div class="stack-marquee hero-el" aria-label="Stack I build with">
           <span class="stack-label">STACK:</span>
           <div class="marquee" aria-hidden="true">
             <div class="marquee-track">
@@ -177,9 +189,13 @@
 
     <!-- ============================== ABOUT ============================== -->
     <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <p class="label reveal">(ABOUT)</p>
-        <h2 class="statement reveal" id="about-title"><span class="hl">I build full-stack web apps</span> and AI-powered tools as a CSE (AI &amp; ML) student in Ghaziabad.</h2>
+      <div class="about-stage" id="aboutStage" data-words-stage>
+        <div class="about-sticky">
+          <div class="container">
+            <p class="label reveal">(ABOUT)</p>
+            <h2 class="statement" id="about-title" data-words><span class="hl">I build full-stack web apps</span> and AI-powered tools as a CSE (AI &amp; ML) student in Ghaziabad.</h2>
+          </div>
+        </div>
       </div>
 
       <div class="about-marquee" aria-hidden="true">
@@ -227,7 +243,7 @@
         <div class="section-head reveal">
           <p class="label">(LATEST WORK)</p>
           <div class="head-row">
-            <h2 class="section-title" id="work-title">Latest work</h2>
+            <h2 class="section-title" id="work-title" data-split>Latest work</h2>
             <span class="count" aria-label="4 projects">(04)</span>
           </div>
           <p class="section-sub">Products I designed, built and shipped — full-stack platforms, a real-time chat app and AI assistants. All live and open source.</p>
@@ -372,7 +388,7 @@
     <section class="section numbers" id="numbers" aria-labelledby="numbers-title">
       <div class="container">
         <p class="label reveal">(ACHIEVEMENTS)</p>
-        <h2 class="display-title reveal" id="numbers-title">NUMBERS DON'T LIE</h2>
+        <h2 class="display-title reveal" id="numbers-title" data-split>NUMBERS DON'T LIE</h2>
         <p class="section-sub reveal">Real results from real work — built, tested and shipped.</p>
         <div class="rule" aria-hidden="true"></div>
         <div class="stats">
@@ -400,7 +416,7 @@
     <section class="section skills" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <p class="label reveal">(SKILLS)</p>
-        <h2 class="display-title reveal" id="skills-title">TECHNICAL SKILLS</h2>
+        <h2 class="display-title reveal" id="skills-title" data-split>TECHNICAL SKILLS</h2>
         <p class="section-sub reveal">The languages, frameworks, data stores and AI tooling I use to take an idea from a blank file to a live product.</p>
 
         <div class="accordion" data-accordion>
@@ -492,10 +508,13 @@
     <section class="section journey" id="journey" aria-labelledby="journey-title">
       <div class="container">
         <p class="label reveal">(JOURNEY)</p>
-        <h2 class="display-title display-title--sm reveal" id="journey-title">EDUCATION &amp; MILESTONES</h2>
+        <h2 class="display-title display-title--sm reveal" id="journey-title" data-split>EDUCATION &amp; MILESTONES</h2>
         <p class="section-sub reveal">Where I study and what I have earned along the way.</p>
+      </div>
 
-        <ol class="timeline">
+      <div class="journey-scroll" id="journeyScroll">
+        <div class="journey-pin">
+        <ol class="timeline" id="journeyTrack">
           <li class="tl-item reveal">
             <div class="tl-card">
               <div class="tl-top">
@@ -541,6 +560,7 @@
             </div>
           </li>
         </ol>
+        </div>
       </div>
     </section>
 
@@ -548,7 +568,7 @@
     <section class="section certs" id="certifications" aria-labelledby="certs-title">
       <div class="container">
         <p class="label reveal">(HIGHLIGHTS)</p>
-        <h2 class="display-title reveal" id="certs-title">CERTIFICATIONS</h2>
+        <h2 class="display-title reveal" id="certs-title" data-split>CERTIFICATIONS</h2>
         <p class="section-sub reveal">Proof of the practice — badges and certifications earned for problem solving and consistent learning.</p>
 
         <div class="cert-grid">
@@ -599,7 +619,7 @@
     <section class="section profiles" id="profiles" aria-labelledby="profiles-title">
       <div class="container">
         <p class="label reveal">(PROFILES)</p>
-        <h2 class="display-title reveal" id="profiles-title">CODING PROFILES</h2>
+        <h2 class="display-title reveal" id="profiles-title" data-split>CODING PROFILES</h2>
         <p class="section-sub reveal">I practice data structures and algorithms and share my work in the open.</p>
 
         <div class="profile-grid">
@@ -654,7 +674,7 @@
         <div class="section-head reveal">
           <p class="label">(OPEN SOURCE)</p>
           <div class="head-row">
-            <h2 class="section-title" id="gh-title">GitHub activity</h2>
+            <h2 class="section-title" id="gh-title" data-split>GitHub activity</h2>
             <span class="count" id="ghCount" aria-hidden="true">(06)</span>
           </div>
           <p class="section-sub">My public repositories, pulled live from GitHub each time this page opens — so this list stays current on its own. Newest pushes first, forks left out.</p>
@@ -737,7 +757,7 @@
         <div class="faq-grid">
           <div class="faq-intro">
             <p class="label reveal">(FAQ)</p>
-            <h2 class="display-title reveal" id="faq-title">FAQ</h2>
+            <h2 class="display-title reveal" id="faq-title" data-split>FAQ</h2>
             <p class="section-sub reveal">Got specific questions? <a href="#contact">Contact me</a> or email <a href="mailto:sharmaaddiksha@gmail.com">sharmaaddiksha@gmail.com</a>.</p>
           </div>
 
@@ -830,7 +850,7 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <p class="label reveal">(CONTACT)</p>
-        <h2 class="display-title reveal" id="contact-title">LET'S WORK TOGETHER</h2>
+        <h2 class="display-title reveal" id="contact-title" data-split>LET'S WORK TOGETHER</h2>
         <div class="contact-grid">
           <p class="contact-lead reveal">I'm based in Ghaziabad, Uttar Pradesh, India. Get in touch about a project, an internship or a role — email is the fastest way to reach me.</p>
 

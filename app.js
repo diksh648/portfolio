@@ -8,6 +8,23 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
+  /* ---------- Intro curtain ---------- */
+  var intro = document.getElementById('intro');
+  if (intro && root.classList.contains('intro-on')) {
+    document.body.classList.add('intro-lock');
+    var introEnd = function () {
+      document.body.classList.remove('intro-lock');
+      if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+      intro = null;
+    };
+    window.setTimeout(introEnd, 2650);
+    window.addEventListener('pageshow', function (ev) {
+      if (ev.persisted) introEnd();
+    });
+  } else if (intro && intro.parentNode) {
+    intro.parentNode.removeChild(intro);
+  }
+
   /* ---------- Live IST clock ---------- */
   var timeEl = document.getElementById('istTime');
   if (timeEl) {
@@ -38,6 +55,9 @@
   var header = document.getElementById('siteHeader');
   var ticker = document.querySelector('.ticker');
   var scrollBar = document.getElementById('scrollBar');
+  var heroSection = document.getElementById('top');
+  var heroInner = heroSection ? heroSection.querySelector('.container') : null;
+  var band = document.querySelector('.band');
   var ticking = false;
 
   function onScroll() {
@@ -45,12 +65,35 @@
     ticking = true;
     window.requestAnimationFrame(function () {
       var y = window.scrollY || window.pageYOffset;
+      var vh = window.innerHeight || 1;
       var threshold = ticker ? ticker.offsetHeight - 4 : 24;
       if (header) header.classList.toggle('is-scrolled', y > threshold);
       if (scrollBar) {
-        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var max = document.documentElement.scrollHeight - vh;
         var p = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
         scrollBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      }
+      if (!reduceMotion.matches) {
+        /* hero fades and lifts away as it scrolls out */
+        if (heroInner && heroSection) {
+          var hp = Math.min(Math.max(y / ((heroSection.offsetHeight || 1) * 0.82), 0), 1);
+          if (hp > 0.001) {
+            heroInner.style.transform = 'translate3d(0,' + (-hp * 96).toFixed(2) + 'px,0) scale(' + (1 - hp * 0.08).toFixed(4) + ')';
+            heroInner.style.opacity = (1 - hp).toFixed(3);
+          } else {
+            heroInner.style.transform = '';
+            heroInner.style.opacity = '';
+          }
+        }
+        /* orange band slides up at the end of the page */
+        if (band) {
+          var br = band.getBoundingClientRect();
+          var bp = Math.min(Math.max((vh - br.top) / (br.height || 1), 0), 1);
+          band.style.transform = 'translate3d(0,' + ((1 - bp) * 64).toFixed(1) + 'px,0)';
+          band.style.opacity = bp.toFixed(3);
+        }
+        onJourneyScroll();
+        updateWords();
       }
       ticking = false;
     });
@@ -96,6 +139,63 @@
       if (ev.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') setMenu(false);
     });
   }
+
+  /* ---------- Word-by-word highlight + split headings ---------- */
+  var wordSets = [];
+  if (!reduceMotion.matches) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-words]'), function (el) {
+      var stage = el.closest('[data-words-stage]') || el;
+      var words = (el.textContent || '').trim().split(/\s+/);
+      if (!words.length) return;
+      el.textContent = '';
+      words.forEach(function (word, i) {
+        if (i) el.appendChild(document.createTextNode(' '));
+        var span = document.createElement('span');
+        span.className = 'w';
+        span.textContent = word;
+        el.appendChild(span);
+      });
+      el.classList.add('words');
+      wordSets.push({ stage: stage, spans: Array.prototype.slice.call(el.querySelectorAll('.w')), lit: -1 });
+    });
+  }
+
+  function updateWords() {
+    if (!wordSets || !wordSets.length) return;
+    var vh = window.innerHeight || 1;
+    for (var i = 0; i < wordSets.length; i++) {
+      var set = wordSets[i];
+      var r = set.stage.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) continue;
+      var total = set.stage.offsetHeight - vh;
+      var p;
+      if (total > 40) p = Math.min(Math.max(-r.top / total, 0), 1);
+      else p = Math.min(Math.max((vh * 0.82 - r.top) / (vh * 0.55), 0), 1);
+      var n = set.spans.length;
+      var lit = p <= 0 ? 0 : (p >= 1 ? n : Math.ceil(p * n));
+      if (lit === set.lit) continue;
+      for (var j = 0; j < n; j++) set.spans[j].classList.toggle('on', j < lit);
+      set.lit = lit;
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-split]'), function (el) {
+    var words = (el.textContent || '').trim().replace(/\s+/g, ' ').split(' ');
+    if (!words.length || !words[0]) return;
+    el.textContent = '';
+    words.forEach(function (word, i) {
+      if (i) el.appendChild(document.createTextNode(' '));
+      var wrap = document.createElement('span');
+      wrap.className = 'tw';
+      var inner = document.createElement('span');
+      inner.className = 'tw-i';
+      inner.style.setProperty('--i', String(i));
+      inner.textContent = word;
+      wrap.appendChild(inner);
+      el.appendChild(wrap);
+    });
+    el.classList.add('split-title');
+  });
 
   /* ---------- Reveal on scroll ---------- */
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
@@ -294,6 +394,48 @@
         })
         .catch(function () { /* keep the saved snapshot */ });
     }
+  }
+
+  /* ---------- Journey pinned horizontal scroll (desktop) ---------- */
+  var journeyScroll = document.getElementById('journeyScroll');
+  var journeyTrack = document.getElementById('journeyTrack');
+  var journeyMQ = window.matchMedia('(min-width: 900px)');
+  var journeyMax = 0;
+
+  function onJourneyScroll() {
+    if (!journeyScroll || !journeyTrack || !journeyMax) return;
+    var top = journeyScroll.getBoundingClientRect().top;
+    var shift = Math.min(Math.max(-top, 0), journeyMax);
+    journeyTrack.style.transform = 'translate3d(' + (-shift).toFixed(1) + 'px,0,0)';
+  }
+
+  function layoutJourney() {
+    if (!journeyScroll || !journeyTrack) return;
+    if (!journeyMQ.matches || reduceMotion.matches) {
+      journeyScroll.classList.remove('is-h');
+      journeyScroll.style.height = '';
+      journeyTrack.style.transform = '';
+      journeyMax = 0;
+      return;
+    }
+    journeyScroll.classList.add('is-h');
+    Array.prototype.forEach.call(journeyScroll.querySelectorAll('.reveal'), function (el) {
+      el.classList.add('is-in');
+    });
+    var viewW = document.documentElement.clientWidth || window.innerWidth;
+    journeyMax = Math.max(0, Math.ceil(journeyTrack.scrollWidth - viewW));
+    journeyScroll.style.height = (window.innerHeight + journeyMax) + 'px';
+    onJourneyScroll();
+  }
+
+  if (journeyScroll && journeyTrack) {
+    layoutJourney();
+    window.addEventListener('load', layoutJourney);
+    window.addEventListener('resize', function () {
+      window.requestAnimationFrame(layoutJourney);
+    });
+    if (journeyMQ.addEventListener) journeyMQ.addEventListener('change', layoutJourney);
+    else if (journeyMQ.addListener) journeyMQ.addListener(layoutJourney);
   }
 
   /* ---------- Hero portrait tilt ---------- */
