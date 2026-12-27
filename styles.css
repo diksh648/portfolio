@@ -881,6 +881,15 @@ body.menu-open .site-header {
   .work-card { grid-template-columns: 1.02fr 0.98fr; align-items: center; padding: clamp(18px, 2vw, 26px); }
 }
 
+@media (min-width: 1000px) {
+  .hero { padding-top: 30px; padding-bottom: 52px; }
+  .hero-top { margin-bottom: 32px; }
+  .hero-title { font-size: clamp(4rem, 7.2vw, 6.4rem); margin-bottom: 30px; }
+  .hero-visual { width: min(100%, 500px); margin-bottom: 26px; }
+  .hero-sub { margin-bottom: 24px; }
+  .hero-cta { margin-bottom: 30px; }
+}
+
 /* ---------- Numbers ---------- */
 .rule {
   height: 14px;
@@ -1222,17 +1231,26 @@ body.menu-open .site-header {
 
 /* ---------- Contact ---------- */
 .contact { overflow: hidden; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas: "lead" "visual" "actions" "facts";
+  gap: clamp(22px, 3vw, 30px);
+  margin-top: 4px;
+}
 .contact-lead {
+  grid-area: lead;
   max-width: 62ch;
-  margin: 4px 0 clamp(26px, 3.6vw, 44px);
+  margin: 0;
   color: var(--dim);
   font-size: clamp(0.99rem, 1.3vw, 1.1rem);
   line-height: 1.68;
 }
 .contact-visual {
+  grid-area: visual;
   position: relative;
   aspect-ratio: 2.25 / 1;
-  margin-bottom: clamp(24px, 3.4vw, 40px);
+  margin: 0;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   overflow: hidden;
@@ -1249,15 +1267,17 @@ body.menu-open .site-header {
   pointer-events: none;
 }
 .contact-actions {
+  grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-bottom: clamp(26px, 3.6vw, 44px);
+  margin: 0;
 }
 .contact-actions .btn-main { letter-spacing: -0.02em; }
 .contact-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .contact-facts {
+  grid-area: facts;
   display: grid;
   grid-template-columns: 1fr;
   border-top: 1px solid var(--line);
@@ -1289,6 +1309,18 @@ body.menu-open .site-header {
   .contact-facts { grid-template-columns: repeat(3, 1fr); }
   .contact-facts li { padding-right: 20px; }
   .contact-facts li + li { border-left: 1px solid var(--line); padding-left: 22px; }
+}
+@media (min-width: 1000px) {
+  .contact-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "lead visual" "actions visual" "facts facts";
+    column-gap: clamp(36px, 4vw, 56px);
+    row-gap: 28px;
+    align-items: start;
+  }
+  .contact-visual { align-self: center; }
+  .contact-lead { max-width: 48ch; }
+  .contact-facts { margin-top: 6px; }
 }
 
 /* ---------- Footer ---------- */
