@@ -4,876 +4,481 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Diksha Sharma — Full Stack Developer &amp; AI/ML Engineer</title>
-  <meta name="description" content="Portfolio of Diksha Sharma, a Full Stack Developer and AI Engineer based in Ghaziabad, India.">
-  <meta name="theme-color" content="#fbf4ee">
+  <meta name="description" content="Portfolio of Diksha Sharma — Full Stack Developer, AI/ML Engineer and Software Engineer from Ghaziabad, India. B.Tech CSE (AI &amp; ML) student building full-stack web apps and LLM tools.">
+  <meta name="author" content="Diksha Sharma">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Diksha Sharma — Full Stack Developer &amp; AI/ML Engineer">
+  <meta property="og:description" content="Full Stack Developer, AI/ML Engineer and Software Engineer from Ghaziabad, India. I build full-stack web apps and AI tools from database schema to live release.">
+  <meta property="og:url" content="https://portfolio-q5v1.vercel.app/">
+  <meta property="og:image" content="https://portfolio-q5v1.vercel.app/assets/eyes-wide.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Diksha Sharma",
+    "jobTitle": ["Full Stack Developer", "AI/ML Engineer", "Software Engineer"],
+    "email": "mailto:sharmaaddiksha@gmail.com",
+    "telephone": "+91-85950-01648",
+    "address": { "@type": "PostalAddress", "addressLocality": "Ghaziabad", "addressRegion": "Uttar Pradesh", "addressCountry": "IN" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "RD Engineering College, Ghaziabad" },
+    "sameAs": [
+      "https://www.linkedin.com/in/diksha-sharma-b41197361",
+      "https://github.com/diksh648",
+      "https://leetcode.com/u/Diksha_Sharma5",
+      "https://www.hackerrank.com/profile/sharmaaddiksha"
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- Intro screen -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro-inner">
-      <span class="intro-mark"><span class="intro-mark-text">D<span class="intro-dot">.</span></span></span>
-      <p class="intro-name">
-        <span class="intro-word"><span class="intro-letter" style="--i:0">D</span><span class="intro-letter" style="--i:1">i</span><span class="intro-letter" style="--i:2">k</span><span class="intro-letter" style="--i:3">s</span><span class="intro-letter" style="--i:4">h</span><span class="intro-letter" style="--i:5">a</span></span>
-        <span class="intro-word intro-word--last"><em><span class="intro-letter" style="--i:6">S</span><span class="intro-letter" style="--i:7">h</span><span class="intro-letter" style="--i:8">a</span><span class="intro-letter" style="--i:9">r</span><span class="intro-letter" style="--i:10">m</span><span class="intro-letter" style="--i:11">a</span><span class="intro-letter" style="--i:12">.</span></em></span>
-      </p>
-      <span class="intro-rule"></span>
-      <p class="intro-role">Full Stack Developer &amp; AI Engineer</p>
-    </div>
-  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
   <!-- Icon sprite -->
   <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
       <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
-      <symbol id="i-arrow-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
-      <symbol id="i-arrow-u" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.8 9 3l2 4.3-1.8 1.9a13 13 0 0 0 5.6 5.6l1.9-1.8L21 15l-.8 2.4a2.3 2.3 0 0 1-2.5 1.5C10.4 18.1 5.9 13.6 5.1 6.3a2.3 2.3 0 0 1 1.5-2.5Z"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11.4A7 7 0 0 0 5 9.6C5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.6" r="2.5"/></symbol>
       <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></symbol>
-      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
       <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.18c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
       <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.06c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.19 1.45-2.19 2.96V21h-4V9Z"/></symbol>
-      <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
-      <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
-      <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7ZM19 15c.3 1.8 1 2.5 2.8 2.8-1.8.3-2.5 1-2.8 2.8-.3-1.8-1-2.5-2.8-2.8 1.8-.3 2.5-1 2.8-2.8ZM5 2.5c.2 1.4.8 2 2.2 2.2C5.8 4.9 5.2 5.5 5 6.9 4.8 5.5 4.2 4.9 2.8 4.7 4.2 4.5 4.8 3.9 5 2.5Z"/></symbol>
-      <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
-      <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4M9 2h6M8.5 13.5h.01M15.5 13.5h.01M9 17h6M2 13v3M22 13v3"/></symbol>
-      <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
-      <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 1.5 4.5M16 3l-1.5 4.5M6 9h12v2a6 6 0 0 1-12 0V9ZM12 17v4"/></symbol>
-      <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5ZM14 14l6 6"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.8 5 2.8-1.5-7M12 6.6l.8 1.7 1.9.3-1.4 1.3.3 1.9-1.6-.9-1.6.9.3-1.9-1.4-1.3 1.9-.3.8-1.7Z"/></symbol>
       <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15ZM4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></symbol>
-      <symbol id="i-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 9 9.5-5 9.5 5L12 14 2.5 9ZM6.5 11.2V16c3.2 3 7.8 3 11 0v-4.8M21.5 9v5"/></symbol>
-      <symbol id="i-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.8 5 2.8-1.5-7M12 6.7l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3.8-1.6Z"/></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
-      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-      <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.8 3.5 9.6A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 10.9-8.5 10.9Z"/></symbol>
     </defs>
   </svg>
 
-  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
-
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="Diksha Sharma — back to top">
-        <span class="brand-mark" aria-hidden="true">D<span>.</span></span>
-        <span class="brand-name">Diksha Sharma</span>
-      </a>
-
-      <nav class="nav" id="primaryNav" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <a class="header-mail" href="mailto:sharmaaddiksha@gmail.com">
-          <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-          <span>sharmaaddiksha@gmail.com</span>
-        </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">
-          <span class="nav-toggle-text">Menu</span>
-          <svg class="icon nav-toggle-open" aria-hidden="true"><use href="#i-menu"/></svg>
-          <svg class="icon nav-toggle-close" aria-hidden="true"><use href="#i-close"/></svg>
-        </button>
+  <!-- Top ticker -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>I build full-stack web apps and AI tools as a CSE (AI &amp; ML) student at AKTU.</span>
+        <a href="mailto:sharmaaddiksha@gmail.com">GET IN TOUCH <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        <span>Full Stack Developer · AI/ML Engineer · Software Engineer</span>
+        <a href="#work">LATEST WORK <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
       </div>
+      <div class="ticker-group" aria-hidden="true">
+        <span>I build full-stack web apps and AI tools as a CSE (AI &amp; ML) student at AKTU.</span>
+        <a href="mailto:sharmaaddiksha@gmail.com" tabindex="-1">GET IN TOUCH <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        <span>Full Stack Developer · AI/ML Engineer · Software Engineer</span>
+        <a href="#work" tabindex="-1">LATEST WORK <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <a class="logo" href="#top" aria-label="Diksha Sharma — back to top">DIKSHA<span class="logo-dot">.</span></a>
+    <div class="header-right">
+      <a class="pill-talk" href="mailto:sharmaaddiksha@gmail.com">LET'S TALK <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuOverlay" aria-label="Open menu">
+        <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
     </div>
   </header>
 
+  <!-- Overlay menu -->
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <div class="menu-inner">
+      <nav class="menu-nav" aria-label="Menu">
+        <a href="#about"><span>01</span>About</a>
+        <a href="#work"><span>02</span>Work</a>
+        <a href="#skills"><span>03</span>Skills</a>
+        <a href="#journey"><span>04</span>Journey</a>
+        <a href="#certifications"><span>05</span>Certifications</a>
+        <a href="#profiles"><span>06</span>Profiles</a>
+        <a href="#faq"><span>07</span>FAQ</a>
+        <a href="#contact"><span>08</span>Contact</a>
+      </nav>
+      <div class="menu-side">
+        <p class="menu-label">(GET IN TOUCH)</p>
+        <a class="menu-mail" href="mailto:sharmaaddiksha@gmail.com">sharmaaddiksha@gmail.com</a>
+        <p class="menu-phone"><a href="tel:+918595001648">+91 85950 01648</a></p>
+        <p class="menu-loc">Ghaziabad, Uttar Pradesh, India</p>
+        <div class="menu-links">
+          <a href="https://github.com/diksh648" target="_blank" rel="noopener">GitHub <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+          <a href="https://www.linkedin.com/in/diksha-sharma-b41197361" target="_blank" rel="noopener">LinkedIn <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+          <a href="Diksha_Sharma_Resume.pdf" target="_blank" rel="noopener">Resume <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <main id="main">
     <!-- ============================== HERO ============================== -->
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true">
-        <span class="orb orb--one"></span>
-        <span class="orb orb--two"></span>
-        <span class="orb orb--three"></span>
-        <span class="hero-blob"></span>
-      </div>
-
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow hero-eyebrow" data-reveal>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-top reveal">
+          <p class="status">
             <span class="status-dot" aria-hidden="true"></span>
-            Full Stack Developer &amp; AI Engineer · Ghaziabad, India
+            <span class="status-text"><strong>Available for work</strong><small>Ghaziabad, India</small></span>
           </p>
-
-          <h1 class="hero-h1" id="hero-title" data-reveal style="--delay:70ms">
-            <span class="hero-hi">Hi, I'm</span>
-            <span class="hero-name">Diksha</span>
-            <span class="hero-surname"><em>Sharma.</em></span>
-          </h1>
-
-          <p class="hero-role" data-reveal style="--delay:140ms">
-            <span>Full Stack Developer</span>
-            <span>AI/ML Engineer</span>
-            <span>Software Engineer</span>
+          <p class="clock">
+            <strong id="istTime">--:-- --</strong>
+            <small>(IST +05:30)</small>
           </p>
-
-          <p class="hero-lede" data-reveal style="--delay:200ms">
-            I design and build full-stack web applications from database schema to production release, and bring machine learning and agentic AI into real projects.
-          </p>
-
-          <div class="hero-cta" data-reveal style="--delay:260ms">
-            <a class="btn btn--primary" href="mailto:sharmaaddiksha@gmail.com">
-              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-              Email me
-            </a>
-            <a class="btn btn--ghost" href="https://www.linkedin.com/in/diksha-sharma-b41197361" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-              LinkedIn
-              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-            </a>
-            <a class="btn btn--text" href="resume.pdf" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-              Download resume
-            </a>
-          </div>
-
-          <div class="hero-contact" data-reveal style="--delay:320ms" aria-label="Direct contact links">
-            <a href="mailto:sharmaaddiksha@gmail.com">
-              <span class="mini-label">Email</span>
-              sharmaaddiksha@gmail.com
-            </a>
-            <a href="https://www.linkedin.com/in/diksha-sharma-b41197361" target="_blank" rel="noopener">
-              <span class="mini-label">LinkedIn</span>
-              /in/diksha-sharma-b41197361
-            </a>
-            <a href="https://github.com/diksh648" target="_blank" rel="noopener">
-              <span class="mini-label">GitHub</span>
-              @diksh648
-            </a>
-          </div>
         </div>
 
-        <div class="hero-visual" id="heroVisual" data-reveal style="--delay:180ms">
-          <span class="hero-orbit hero-orbit--one" aria-hidden="true"></span>
-          <span class="hero-orbit hero-orbit--two" aria-hidden="true"></span>
+        <h1 class="hero-title reveal" id="hero-title">
+          <span class="hero-name">Diksha Sharma.</span>
+          <span class="hero-role">Full-Stack Dev.</span>
+        </h1>
 
-          <div class="bubble" id="speechBubble">
-            <span class="bubble-kicker">A little note from Diksha</span>
-            <p class="bubble-text" id="bubbleText">Hi, I'm Diksha. Move your cursor and I'll follow along.</p>
-          </div>
+        <figure class="hero-visual reveal" id="heroVisual">
+          <picture>
+            <source srcset="assets/eyes-hero.webp" type="image/webp">
+            <img src="assets/eyes-hero.jpg" width="1200" height="900" alt="Tight close-up of Diksha Sharma's eyes and eyebrows" fetchpriority="high" decoding="async">
+          </picture>
+          <figcaption class="hero-chip"><span class="chip-dot" aria-hidden="true"></span>Diksha Sharma · Ghaziabad, IN</figcaption>
+        </figure>
 
-          <div class="hero-stage" id="heroStage" title="Click to say hi">
-            <div class="avatar-frame" id="avatarFrame">
-              <picture class="avatar-picture">
-                <source srcset="assets/diksha-portrait.webp" type="image/webp">
-                <img class="avatar" id="avatar" src="assets/diksha-portrait.jpg" width="880" height="1184" alt="Illustrated portrait of Diksha Sharma smiling in a yellow suit, holding a camera and a laptop." data-pose="default">
-              </picture>
-              <span class="frame-sheen" aria-hidden="true"></span>
+        <div class="hero-sub reveal">
+          <p class="roles">Full Stack Developer <i aria-hidden="true">·</i> AI/ML Engineer <i aria-hidden="true">·</i> Software Engineer</p>
+          <p class="edu">B.Tech CSE (AI &amp; ML) student at RD Engineering College · AKTU. I build web apps end to end and bring LLMs into real products.</p>
+        </div>
+
+        <div class="hero-cta reveal">
+          <a class="btn-main" href="mailto:sharmaaddiksha@gmail.com">
+            <span>GET IN TOUCH</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+          </a>
+          <a class="btn-ghost" href="Diksha_Sharma_Resume.pdf" target="_blank" rel="noopener">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>RESUME</span>
+          </a>
+        </div>
+
+        <div class="stack-marquee reveal" aria-label="Stack I build with">
+          <span class="stack-label">STACK:</span>
+          <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+              <ul class="marquee-group">
+                <li>Java</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>C++</li><li>SQL</li><li>React</li><li>Next.js</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>Tailwind CSS</li><li>Socket.io</li><li>LangChain</li><li>LangGraph</li><li>TensorFlow</li><li>PyTorch</li><li>OpenCV</li><li>Streamlit</li><li>REST APIs</li><li>JWT</li><li>Git</li><li>GitHub</li><li>Vercel</li><li>Render</li>
+              </ul>
+              <ul class="marquee-group">
+                <li>Java</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>C++</li><li>SQL</li><li>React</li><li>Next.js</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>Tailwind CSS</li><li>Socket.io</li><li>LangChain</li><li>LangGraph</li><li>TensorFlow</li><li>PyTorch</li><li>OpenCV</li><li>Streamlit</li><li>REST APIs</li><li>JWT</li><li>Git</li><li>GitHub</li><li>Vercel</li><li>Render</li>
+              </ul>
             </div>
           </div>
-
-          <div class="float-card float-card--loc" aria-hidden="true">
-            <span class="float-icon float-icon--coral">
-              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            </span>
-            <span><strong>Based in</strong><span>Ghaziabad, India</span></span>
-          </div>
-
-          <div class="float-card float-card--edu" aria-hidden="true">
-            <span class="float-icon float-icon--lilac">
-              <svg class="icon" aria-hidden="true"><use href="#i-grad"/></svg>
-            </span>
-            <span><strong>B.Tech CSE (AI &amp; ML)</strong><span>Expected 2028</span></span>
-          </div>
-
-          <div class="pose-bar" role="group" aria-label="Make the character take a pose">
-            <span class="pose-label">Try a pose</span>
-            <button class="pose-chip" type="button" data-character="wave">Wave</button>
-            <button class="pose-chip" type="button" data-character="think">Think</button>
-            <button class="pose-chip" type="button" data-character="point">Point</button>
-          </div>
-          <p class="sr-only" id="stageStatus" aria-live="polite"></p>
         </div>
       </div>
-
-      <a class="scroll-cue" href="#about" aria-label="Scroll to the About section">
-        <span class="scroll-cue-mouse" aria-hidden="true"></span>
-        <span>Scroll to explore</span>
-      </a>
     </section>
 
     <!-- ============================== ABOUT ============================== -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container">
+        <p class="label reveal">(ABOUT)</p>
+        <h2 class="statement reveal" id="about-title"><span class="hl">I build full-stack web apps</span> and AI-powered tools as a CSE (AI &amp; ML) student in Ghaziabad.</h2>
+      </div>
+
+      <div class="about-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group marquee-group--text">
+            <span>Full-Stack Developer <em>✦</em> AI/ML Engineer <em>✦</em> Software Engineer <em>✦</em> Open to Work <em>✦</em></span>
+          </div>
+          <div class="marquee-group marquee-group--text">
+            <span>Full-Stack Developer <em>✦</em> AI/ML Engineer <em>✦</em> Software Engineer <em>✦</em> Open to Work <em>✦</em></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
         <div class="about-grid">
-          <div class="about-intro" data-reveal>
-            <p class="eyebrow">About</p>
-            <h2 class="section-title" id="about-title">A builder at home in the <em>whole stack.</em></h2>
-            <p class="about-aside">Half web engineer, half AI tinkerer — always close to the code.</p>
-
-            <div class="edu-card">
-              <span class="edu-icon" aria-hidden="true">
-                <svg class="icon"><use href="#i-grad"/></svg>
-              </span>
-              <div>
-                <p class="edu-label">Education</p>
-                <p class="edu-degree">B.Tech, Computer Science &amp; Engineering (AI &amp; ML)</p>
-                <p class="edu-school">Dr. APJ Abdul Kalam Technical University, Ghaziabad</p>
-                <p class="edu-date"><span class="edu-dot" aria-hidden="true"></span> Expected 2028</p>
-              </div>
+          <div class="about-copy reveal">
+            <p>I'm Diksha Sharma — a Full Stack Developer and AI/ML Engineer who designs and builds full-stack web applications end to end: from database schema and REST APIs to responsive interfaces and production release.</p>
+            <p>I bring LLMs, RAG and machine learning into real projects with LangChain and LangGraph, and I sharpen my problem solving with consistent DSA practice in Java, Python and C++.</p>
+          </div>
+          <dl class="facts reveal">
+            <div>
+              <dt>Education</dt>
+              <dd>B.Tech, Computer Science &amp; Engineering (AI &amp; ML)<span>RD Engineering College, Ghaziabad · Dr. APJ Abdul Kalam Technical University · Expected 2028</span></dd>
             </div>
-          </div>
-
-          <div class="about-body">
-            <p class="about-lead" data-reveal>
-              I'm <strong>Diksha Sharma</strong>, a Full Stack Developer and AI Engineer who designs and builds full-stack web applications end to end — from database schema to production release.
-            </p>
-            <p data-reveal style="--delay:80ms">
-              I apply machine learning and agentic AI tooling to real projects, and I'm comfortable owning a feature from planning through debugging and cloud release. I sharpen my problem-solving through consistent Data Structures &amp; Algorithms practice in Java, Python and C++.
-            </p>
-
-            <div class="pillars">
-              <article class="pillar" data-reveal style="--delay:80ms">
-                <span class="pillar-icon pillar-icon--berry" aria-hidden="true">
-                  <svg class="icon"><use href="#i-layers"/></svg>
-                </span>
-                <h3>Full stack, end to end</h3>
-                <p>From database schema and REST APIs to responsive interfaces and production hosting.</p>
-              </article>
-              <article class="pillar" data-reveal style="--delay:160ms">
-                <span class="pillar-icon pillar-icon--lilac" aria-hidden="true">
-                  <svg class="icon"><use href="#i-spark"/></svg>
-                </span>
-                <h3>AI that ships</h3>
-                <p>LLMs, RAG, LangChain, LangGraph and machine learning applied to working products.</p>
-              </article>
-              <article class="pillar" data-reveal style="--delay:240ms">
-                <span class="pillar-icon pillar-icon--coral" aria-hidden="true">
-                  <svg class="icon"><use href="#i-code"/></svg>
-                </span>
-                <h3>Sharp problem-solving</h3>
-                <p>Consistent DSA practice, plus HackerRank Gold Badges in Java and Python.</p>
-              </article>
+            <div>
+              <dt>Location</dt>
+              <dd>Ghaziabad, Uttar Pradesh, India</dd>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tool-belt" aria-label="Technologies I work with" data-reveal>
-        <div class="tool-belt-track">
-          <div class="tool-belt-group">
-            <span>Java</span><i aria-hidden="true">✦</i>
-            <span>Python</span><i aria-hidden="true">✦</i>
-            <span>TypeScript</span><i aria-hidden="true">✦</i>
-            <span>React</span><i aria-hidden="true">✦</i>
-            <span>Node.js</span><i aria-hidden="true">✦</i>
-            <span>MongoDB</span><i aria-hidden="true">✦</i>
-            <span>LangChain</span><i aria-hidden="true">✦</i>
-            <span>Socket.io</span><i aria-hidden="true">✦</i>
-            <span>TensorFlow</span><i aria-hidden="true">✦</i>
-            <span>PyTorch</span><i aria-hidden="true">✦</i>
-            <span>Tailwind CSS</span><i aria-hidden="true">✦</i>
-            <span>Streamlit</span><i aria-hidden="true">✦</i>
-          </div>
-          <div class="tool-belt-group" aria-hidden="true">
-            <span>Java</span><i>✦</i>
-            <span>Python</span><i>✦</i>
-            <span>TypeScript</span><i>✦</i>
-            <span>React</span><i>✦</i>
-            <span>Node.js</span><i>✦</i>
-            <span>MongoDB</span><i>✦</i>
-            <span>LangChain</span><i>✦</i>
-            <span>Socket.io</span><i>✦</i>
-            <span>TensorFlow</span><i>✦</i>
-            <span>PyTorch</span><i>✦</i>
-            <span>Tailwind CSS</span><i>✦</i>
-            <span>Streamlit</span><i>✦</i>
-          </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:sharmaaddiksha@gmail.com">sharmaaddiksha@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+918595001648">+91 85950 01648</a></dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- ============================== SKILLS ============================== -->
-    <section class="section skills" id="skills" aria-labelledby="skills-title">
+    <!-- ============================== LATEST WORK ============================== -->
+    <section class="section work" id="work" aria-labelledby="work-title">
       <div class="container">
-        <div class="section-head">
-          <div data-reveal>
-            <p class="eyebrow">Toolkit</p>
-            <h2 class="section-title" id="skills-title">The tools I <em>build with.</em></h2>
+        <div class="section-head reveal">
+          <p class="label">(LATEST WORK)</p>
+          <div class="head-row">
+            <h2 class="section-title" id="work-title">Latest work</h2>
+            <span class="count" aria-label="4 projects">(04)</span>
           </div>
-          <p class="section-lede" data-reveal style="--delay:100ms">
-            Languages, frameworks, data stores and AI tooling I use to take ideas from a blank file to a live product.
-          </p>
+          <p class="section-sub">Products I designed, built and shipped — full-stack platforms, a real-time chat app and AI assistants. All live and open source.</p>
         </div>
 
-        <div class="skills-grid">
-          <article class="skill-card skill-card--lang" data-reveal>
-            <span class="skill-num" aria-hidden="true">01</span>
-            <div class="skill-head">
-              <span class="skill-icon skill-icon--berry" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
-              <h3>Languages</h3>
-            </div>
-            <p class="skill-desc">The syntaxes I think in.</p>
-            <ul class="skill-pills" aria-label="Languages">
-              <li>Java</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>C++</li><li>SQL</li>
-            </ul>
-          </article>
-
-          <article class="skill-card skill-card--web" data-reveal style="--delay:80ms">
-            <span class="skill-num" aria-hidden="true">02</span>
-            <div class="skill-head">
-              <span class="skill-icon skill-icon--coral" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
-              <h3>Full Stack &amp; Web</h3>
-            </div>
-            <p class="skill-desc">Interfaces, APIs, real-time features and responsive layouts.</p>
-            <ul class="skill-pills" aria-label="Full stack and web skills">
-              <li>React</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>REST APIs</li><li>Socket.io</li><li>JWT Authentication</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>Responsive Design</li>
-            </ul>
-          </article>
-
-          <article class="skill-card skill-card--ai" data-reveal>
-            <span class="skill-num" aria-hidden="true">03</span>
-            <div class="skill-head">
-              <span class="skill-icon skill-icon--lilac" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span>
-              <h3>AI &amp; ML</h3>
-            </div>
-            <p class="skill-desc">Machine learning, computer vision and modern LLM tooling.</p>
-            <ul class="skill-pills" aria-label="AI and machine learning skills">
-              <li>OpenCV</li><li>LangChain</li><li>LangGraph</li><li>TensorFlow</li><li>PyTorch</li><li>Pandas</li><li>NumPy</li><li>Generative AI</li><li>LLMs</li><li>RAG</li>
-            </ul>
-          </article>
-
-          <article class="skill-card skill-card--tools" data-reveal style="--delay:80ms">
-            <span class="skill-num" aria-hidden="true">04</span>
-            <div class="skill-head">
-              <span class="skill-icon skill-icon--sun" aria-hidden="true"><svg class="icon"><use href="#i-bot"/></svg></span>
-              <h3>AI Tools</h3>
-            </div>
-            <p class="skill-desc">Assistants I use in my day-to-day workflow.</p>
-            <ul class="skill-pills" aria-label="AI tools">
-              <li>Claude</li><li>ChatGPT</li><li>Gemini</li><li>GitHub Copilot</li><li>Perplexity</li><li>Cursor</li>
-            </ul>
-          </article>
-
-          <article class="skill-card skill-card--db" data-reveal>
-            <span class="skill-num" aria-hidden="true">05</span>
-            <div class="skill-head">
-              <span class="skill-icon skill-icon--mint" aria-hidden="true"><svg class="icon"><use href="#i-database"/></svg></span>
-              <h3>Databases</h3>
-            </div>
-            <p class="skill-desc">Where the data lives.</p>
-            <ul class="skill-pills" aria-label="Databases">
-              <li>MongoDB</li><li>MySQL</li>
-            </ul>
-          </article>
-
-          <article class="skill-card skill-card--api" data-reveal style="--delay:80ms">
-            <span class="skill-num" aria-hidden="true">06</span>
-            <div class="skill-head">
-              <span class="skill-icon skill-icon--coral" aria-hidden="true"><svg class="icon"><use href="#i-plug"/></svg></span>
-              <h3>APIs &amp; Integrations</h3>
-            </div>
-            <p class="skill-desc">Services I've wired into projects.</p>
-            <ul class="skill-pills" aria-label="APIs and integrations">
-              <li>Razorpay</li><li>Brevo SMTP</li><li>Google Maps API</li><li>OpenWeatherMap API</li>
-            </ul>
-          </article>
-
-          <article class="skill-card skill-card--platforms" data-reveal style="--delay:160ms">
-            <span class="skill-num" aria-hidden="true">07</span>
-            <div class="skill-head">
-              <span class="skill-icon skill-icon--berry" aria-hidden="true"><svg class="icon"><use href="#i-tools"/></svg></span>
-              <h3>Tools &amp; Platforms</h3>
-            </div>
-            <p class="skill-desc">Editors, version control and hosting.</p>
-            <ul class="skill-pills" aria-label="Tools and platforms">
-              <li>Git</li><li>GitHub</li><li>VS Code</li><li>IntelliJ IDEA</li><li>Render</li><li>Vercel</li>
-            </ul>
-          </article>
-
-          <article class="skill-card skill-card--core" data-reveal>
-            <span class="skill-num" aria-hidden="true">08</span>
-            <div class="skill-head">
-              <span class="skill-icon skill-icon--lilac" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
-              <div>
-                <h3>Core Computer Science</h3>
-                <p class="skill-desc">The fundamentals under every project.</p>
-              </div>
-            </div>
-            <ul class="skill-pills" aria-label="Core computer science: DSA (Data Structures and Algorithms), OOP (Object-Oriented Programming), DBMS, Operating Systems">
-              <li>DSA</li><li>OOP</li><li>DBMS</li><li>Operating Systems</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== PROJECTS ============================== -->
-    <section class="section projects" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-head">
-          <div data-reveal>
-            <p class="eyebrow">Selected work</p>
-            <h2 class="section-title" id="projects-title">Five builds, from <em>idea to live.</em></h2>
-          </div>
-          <p class="section-lede" data-reveal style="--delay:100ms">
-            Products I've designed, built and shipped — full-stack platforms, real-time apps, AI assistants and a browser game.
-          </p>
-        </div>
-
-        <div class="projects-grid">
+        <ol class="work-list">
           <!-- 01 LeadLoop -->
-          <article class="project-card project-card--feature" data-reveal>
-            <div class="project-preview project-preview--ll">
-              <span class="preview-badge">Chat → CRM</span>
-              <span class="preview-index" aria-hidden="true">01</span>
-              <svg viewBox="0 0 560 350" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="ll-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9dd"/><stop offset="1" stop-color="#f3bfb6"/></linearGradient>
-                  <linearGradient id="ll-panel" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#fffdfa"/><stop offset="1" stop-color="#fff4ec"/></linearGradient>
-                </defs>
-                <rect width="560" height="350" fill="url(#ll-bg)"/>
-                <circle cx="488" cy="50" r="128" fill="#fff2e8" opacity="0.55"/>
-                <circle cx="60" cy="326" r="104" fill="#ee9d96" opacity="0.32"/>
-                <g class="drift-a">
-                  <rect x="37" y="50" width="248" height="270" rx="20" fill="#6b2541" opacity="0.14"/>
-                  <rect x="30" y="42" width="248" height="270" rx="20" fill="url(#ll-panel)"/>
-                  <circle cx="54" cy="66" r="8" fill="#8f3455"/>
-                  <text x="68" y="70" font-size="12" font-weight="800" fill="#2a1b24">LeadLoop</text>
-                  <circle cx="250" cy="66" r="3.5" fill="#38a169" class="pulse-dot"/>
-                  <text x="241" y="70" font-size="8.5" font-weight="700" fill="#557064" text-anchor="end">Live</text>
-                  <line x1="30" y1="86" x2="278" y2="86" stroke="#f0ded4" stroke-width="1.5"/>
-                  <rect x="46" y="100" width="148" height="34" rx="12" fill="#f7e3da"/>
-                  <text x="58" y="114" font-size="8" font-weight="800" fill="#a25c4a">Visitor</text>
-                  <text x="58" y="126" font-size="10" font-weight="700" fill="#37222c">Hi, I need a website.</text>
-                  <rect x="102" y="146" width="160" height="40" rx="14" fill="#8f3455"/>
-                  <text x="114" y="160" font-size="8" font-weight="800" fill="#ffd9d4">LeadLoop bot</text>
-                  <text x="114" y="174" font-size="10" font-weight="700" fill="#fff9f4">What's your budget?</text>
-                  <rect x="46" y="198" width="150" height="34" rx="12" fill="#f7e3da"/>
-                  <text x="58" y="212" font-size="8" font-weight="800" fill="#a25c4a">Visitor</text>
-                  <text x="58" y="224" font-size="10" font-weight="700" fill="#37222c">This month works.</text>
-                  <rect x="46" y="242" width="184" height="54" rx="14" fill="#ffe7d8" stroke="#f2b9a4"/>
-                  <circle cx="65" cy="269" r="11" fill="#f6b69d"/>
-                  <path d="m60 269 3.5 3.5 6-6.5" fill="none" stroke="#8f3455" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="84" y="265" font-size="8" font-weight="800" fill="#a25c4a">Booked</text>
-                  <text x="84" y="279" font-size="10" font-weight="800" fill="#3a1d2a">Time + link saved</text>
-                </g>
-                <g class="drift-b">
-                  <rect x="309" y="37" width="230" height="292" rx="20" fill="#6b2541" opacity="0.14"/>
-                  <rect x="302" y="28" width="230" height="292" rx="20" fill="#fffdfa"/>
-                  <text x="320" y="55" font-size="12" font-weight="800" fill="#2a1b24">CRM pipeline</text>
-                  <circle cx="510" cy="51" r="3.5" fill="#38a169" class="pulse-dot"/>
-                  <rect x="318" y="84" width="198" height="54" rx="13" fill="#fbf1eb" stroke="#f1e0d6"/>
-                  <circle cx="338" cy="111" r="11" fill="#f3c8ba"/>
-                  <text x="338" y="115" font-size="9" font-weight="800" fill="#8f3455" text-anchor="middle">N</text>
-                  <text x="358" y="108" font-size="10.5" font-weight="800" fill="#2a1b24">New lead</text>
-                  <rect x="358" y="116" width="64" height="5" rx="2.5" fill="#e6d2c7"/>
-                  <rect x="358" y="124" width="40" height="5" rx="2.5" fill="#f0e3db"/>
-                  <text x="504" y="114" font-size="8" font-weight="800" fill="#b07a68" text-anchor="end">New</text>
-                  <path d="M 417 143 v 6 m -3.5 -3.5 3.5 3.5 3.5 -3.5" fill="none" stroke="#c99a89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <rect x="318" y="154" width="198" height="54" rx="13" fill="#fbf1eb" stroke="#f1e0d6"/>
-                  <circle cx="338" cy="181" r="11" fill="#f5c7a8"/>
-                  <text x="338" y="185" font-size="9" font-weight="800" fill="#8f3455" text-anchor="middle">E</text>
-                  <text x="358" y="178" font-size="10.5" font-weight="800" fill="#2a1b24">Engaged</text>
-                  <rect x="358" y="186" width="72" height="5" rx="2.5" fill="#e6d2c7"/>
-                  <rect x="358" y="194" width="48" height="5" rx="2.5" fill="#f0e3db"/>
-                  <text x="504" y="184" font-size="8" font-weight="800" fill="#b07a68" text-anchor="end">Engaged</text>
-                  <path d="M 417 213 v 6 m -3.5 -3.5 3.5 3.5 3.5 -3.5" fill="none" stroke="#c99a89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <rect x="318" y="224" width="198" height="76" rx="13" fill="#8f3455"/>
-                  <circle cx="338" cy="253" r="11" fill="#ffe1d5"/>
-                  <path d="m333 253 3.5 3.5 6-6.5" fill="none" stroke="#8f3455" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="358" y="249" font-size="10.5" font-weight="800" fill="#fff8f2">Booked</text>
-                  <text x="358" y="264" font-size="8" font-weight="600" fill="#ffd6d2">Time + meeting link saved</text>
-                  <rect x="358" y="276" width="84" height="6" rx="3" fill="#f6b6a9"/>
-                </g>
-                <g class="drift-c">
-                  <rect x="252" y="156" width="80" height="26" rx="13" fill="#2a1b24"/>
-                  <text x="292" y="173" font-size="8.5" font-weight="800" fill="#fff6ef" text-anchor="middle">Auto-move →</text>
-                </g>
+          <li class="work-card reveal">
+            <a class="work-panel" href="https://leadloop-why-co.vercel.app/" target="_blank" rel="noopener" aria-label="LeadLoop — open live CRM dashboard">
+              <span class="work-num">01</span>
+              <span class="work-kind">Chat → CRM</span>
+              <svg class="work-art" viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="34" y="44" width="126" height="76" rx="20"/>
+                <path d="M62 120l-10 24 30-24"/>
+                <circle cx="72" cy="82" r="4.5" fill="currentColor" stroke="none"/>
+                <circle cx="97" cy="82" r="4.5" fill="currentColor" stroke="none"/>
+                <circle cx="122" cy="82" r="4.5" fill="currentColor" stroke="none"/>
+                <path d="M178 66c22-12 48-8 64 8" stroke-dasharray="5 8"/>
+                <path d="M247 62l-4 15-15-4"/>
+                <rect x="196" y="108" width="100" height="82" rx="16"/>
+                <rect x="210" y="124" width="26" height="26" rx="8"/>
+                <path d="M217 137l5 5 9-10"/>
+                <path d="M248 131h34M248 145h20"/>
+                <path d="M210 166h72" stroke-dasharray="4 7"/>
+                <circle cx="170" cy="172" r="5" fill="currentColor" stroke="none"/>
               </svg>
-            </div>
-            <div class="project-body">
-              <div class="project-topline">
-                <span class="project-category">Chatbot · CRM · Next.js</span>
-                <span class="project-no" aria-hidden="true">01 / 05</span>
-              </div>
-              <h3 class="project-title">LeadLoop — CRM Chatbot</h3>
-              <p class="project-desc">
-                A chat-to-CRM chatbot in Next.js and TypeScript where every chat becomes a lead. The bot saves the lead, asks what the visitor needs and their budget, moves the lead from New to Engaged to Booked by itself, and stores the booking time and link.
-              </p>
-              <p class="project-desc">
-                It works on web chat and WhatsApp Cloud API, with a live CRM dashboard that refreshes every 2 seconds. Under the hood: PGlite/Postgres, a rule-based bot brain, 16 unit tests and an end-to-end HTTP test of the full flow.
-              </p>
-              <ul class="project-tags" aria-label="LeadLoop tech tags">
-                <li>Next.js</li><li>TypeScript</li><li>PGlite / Postgres</li><li>WhatsApp Cloud API</li><li>Rule-based bot</li>
+              <span class="work-open">OPEN LIVE <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            </a>
+            <div class="work-body">
+              <h3 class="work-title"><a href="https://leadloop-why-co.vercel.app/" target="_blank" rel="noopener">LeadLoop</a></h3>
+              <p class="work-tagline">CRM lead bot that turns every chat into a booked lead.</p>
+              <p class="work-desc">A chat-to-CRM bot in Next.js and TypeScript. It saves each lead, asks what the visitor needs and their budget, moves the lead from New to Engaged to Booked on its own, and stores the booking time and link. Works on web chat and the WhatsApp Cloud API, with a live CRM dashboard, PGlite / Postgres storage, 16 unit tests and an end-to-end HTTP test of the full flow.</p>
+              <ul class="chips">
+                <li>Next.js</li><li>TypeScript</li><li>PGlite / Postgres</li><li>WhatsApp Cloud API</li><li>Live CRM dashboard</li>
               </ul>
-              <div class="project-actions">
-                <a class="btn btn--live" href="https://leadloop-why-co.vercel.app/" target="_blank" rel="noopener" aria-label="LeadLoop live site (opens in a new tab)">
-                  Live <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-                <a class="btn btn--github" href="https://github.com/diksh648/leadloop-why-co" target="_blank" rel="noopener" aria-label="LeadLoop on GitHub (opens in a new tab)">
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub
-                </a>
+              <div class="work-links">
+                <a class="btn-chip btn-chip--accent" href="https://leadloop-why-co.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+                <a class="btn-chip" href="https://github.com/diksh648/leadloop-why-co" target="_blank" rel="noopener">GitHub <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
               </div>
             </div>
-          </article>
+          </li>
 
           <!-- 02 RoomSync -->
-          <article class="project-card" data-reveal>
-            <div class="project-preview project-preview--rs">
-              <span class="preview-badge">PG &amp; hostel finder</span>
-              <span class="preview-index" aria-hidden="true">02</span>
-              <svg viewBox="0 0 560 350" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="rs-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcefe8"/><stop offset="1" stop-color="#f5ecd9"/></linearGradient>
-                </defs>
-                <rect width="560" height="350" fill="url(#rs-bg)"/>
-                <circle cx="500" cy="60" r="110" fill="#fff6e6" opacity="0.55"/>
-                <g class="drift-a">
-                  <rect x="35" y="46" width="280" height="274" rx="20" fill="#315a4a" opacity="0.13"/>
-                  <rect x="28" y="38" width="280" height="274" rx="20" fill="#f8fcf9"/>
-                  <path d="M 28 250 C 80 232 120 268 168 250 C 214 234 256 262 308 238 L 308 292 C 308 303 299 312 288 312 L 48 312 C 37 312 28 303 28 292 Z" fill="#cfe9ee"/>
-                  <path d="M 28 112 C 70 92 108 114 146 100 C 176 88 204 96 228 110 L 228 154 C 192 142 156 150 120 144 C 88 138 58 150 28 152 Z" fill="#cfe6d2"/>
-                  <path d="M 70 38 C 86 92 74 144 108 198 C 126 228 118 274 104 312" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
-                  <path d="M 28 205 C 90 190 140 212 204 190 C 242 178 274 180 308 170" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
-                  <path d="M 174 38 C 162 86 190 126 176 170 C 164 208 190 248 182 278" fill="none" stroke="#e4f1ea" stroke-width="7" stroke-linecap="round"/>
-                  <rect x="46" y="54" width="62" height="24" rx="12" fill="#ffffff" opacity="0.94"/>
-                  <path d="M 58 60l4 6-4 6M 66 60l4 6-4 6" fill="none" stroke="#3e8a74" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="76" y="70" font-size="8.5" font-weight="800" fill="#2d594a">Map</text>
-                  <!-- Pins -->
-                  <g transform="translate(142 128)" style="filter: drop-shadow(0 4px 4px rgba(40,80,65,0.25))">
-                    <g class="map-pin map-pin--one">
-                      <path d="M 0 26 C -4 16 -18 6 -18 -6 A 18 18 0 1 1 18 -6 C 18 6 4 16 0 26 Z" fill="#8f3455"/>
-                      <circle cx="0" cy="-6" r="6.5" fill="#ffe4da"/>
-                    </g>
-                  </g>
-                  <g transform="translate(244 222)">
-                    <g class="map-pin map-pin--two">
-                      <path d="M 0 22 C -3 14 -15 5 -15 -5 A 15 15 0 1 1 15 -5 C 15 5 3 14 0 22 Z" fill="#ef7d64"/>
-                      <circle cx="0" cy="-5" r="5.5" fill="#fff4e8"/>
-                    </g>
-                  </g>
-                  <circle cx="112" cy="264" r="22" fill="#8f3455" opacity="0.14"/>
-                  <circle cx="112" cy="264" r="13" fill="#8f3455"/>
-                  <circle cx="112" cy="264" r="5" fill="#fff6ee"/>
-                </g>
-                <g class="drift-b">
-                  <rect x="333" y="45" width="208" height="112" rx="18" fill="#2d594a" opacity="0.13"/>
-                  <rect x="326" y="38" width="208" height="112" rx="18" fill="#fffdfa"/>
-                  <rect x="340" y="52" width="58" height="58" rx="13" fill="#f4d8c9"/>
-                  <path d="m 354 96 15 -17 15 17M 359 92 v 12 h 20 v -12" fill="none" stroke="#8f3455" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="410" y="64" font-size="8" font-weight="800" fill="#7c9a8f">SEEKER VIEW</text>
-                  <text x="410" y="82" font-size="11" font-weight="800" fill="#2a1b24">PG near you</text>
-                  <rect x="410" y="92" width="72" height="6" rx="3" fill="#e6efe9"/>
-                  <rect x="410" y="104" width="48" height="6" rx="3" fill="#eef5f0"/>
-                  <rect x="484" y="120" width="36" height="18" rx="9" fill="#e3f2eb"/>
-                  <text x="502" y="133" font-size="8" font-weight="800" fill="#3e8a74" text-anchor="middle">Chat</text>
-                  <rect x="333" y="54" width="208" height="114" rx="18" fill="#2d594a" opacity="0.13"/>
-                  <rect x="326" y="47" width="208" height="114" rx="18" fill="#fffdfa"/>
-                  <rect x="340" y="61" width="58" height="60" rx="13" fill="#dcebe6"/>
-                  <path d="M 354 104 V 82 l 15 -8 15 8 v 22 M 364 104 V 92 h 10 v 12" fill="none" stroke="#2f7f6c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="410" y="74" font-size="8" font-weight="800" fill="#7c9a8f">LISTER VIEW</text>
-                  <text x="410" y="92" font-size="11" font-weight="800" fill="#2a1b24">List your space</text>
-                  <rect x="410" y="102" width="76" height="6" rx="3" fill="#e6efe9"/>
-                  <rect x="410" y="114" width="52" height="6" rx="3" fill="#eef5f0"/>
-                  <rect x="480" y="130" width="40" height="18" rx="9" fill="#ffe7dd"/>
-                  <text x="500" y="143" font-size="8" font-weight="800" fill="#a14b3e" text-anchor="middle">Book</text>
-                </g>
-                <g class="drift-c">
-                  <rect x="176" y="224" width="200" height="36" rx="18" fill="#2a1b24"/>
-                  <circle cx="196" cy="242" r="8" fill="#67d2bd"/>
-                  <path d="M 192 242h8M 196 238v8" stroke="#12352d" stroke-width="1.8" stroke-linecap="round"/>
-                  <text x="212" y="246" font-size="9.5" font-weight="800" fill="#fff7ef">Real-time chat · OTP login</text>
-                </g>
+          <li class="work-card reveal">
+            <a class="work-panel" href="https://room-sync11.vercel.app/" target="_blank" rel="noopener" aria-label="RoomSync — open live site">
+              <span class="work-num">02</span>
+              <span class="work-kind">PG &amp; hostel finder</span>
+              <svg class="work-art" viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M94 186c0 0-46-42-46-80a46 46 0 0 1 92 0c0 38-46 80-46 80Z"/>
+                <path d="M74 116l20-17 20 17"/>
+                <path d="M80 116v26h28v-26"/>
+                <path d="M90 142v-14h8v14"/>
+                <rect x="190" y="46" width="96" height="40" rx="12"/>
+                <path d="M202 60h30M202 72h46"/>
+                <rect x="190" y="98" width="96" height="40" rx="12"/>
+                <path d="M202 112h24M202 124h40"/>
+                <path d="M196 166h58a14 14 0 0 1 14 14v6a14 14 0 0 1-14 14h-30l-14 12v-12h-14a14 14 0 0 1-14-14v-6a14 14 0 0 1 14-14Z"/>
+                <circle cx="211" cy="183" r="3.5" fill="currentColor" stroke="none"/>
+                <circle cx="227" cy="183" r="3.5" fill="currentColor" stroke="none"/>
+                <circle cx="243" cy="183" r="3.5" fill="currentColor" stroke="none"/>
               </svg>
-            </div>
-            <div class="project-body">
-              <div class="project-topline">
-                <span class="project-category">Full stack · MERN</span>
-                <span class="project-no" aria-hidden="true">02 / 05</span>
-              </div>
-              <h3 class="project-title">RoomSync — PG/Hostel Accommodation Finder</h3>
-              <p class="project-desc">
-                A full-stack platform that brings PG and hostel seekers and listers together, each with role-based access. Built with the MERN stack, Socket.io, JWT authentication, OpenStreetMap, Razorpay, Brevo SMTP and Tailwind CSS.
-              </p>
-              <p class="project-desc">
-                REST APIs with Node.js and Express.js, a MongoDB database, real-time chat, secure Razorpay payments, OTP email verification and a mobile-responsive interface. Deployed live on Vercel and Render.
-              </p>
-              <ul class="project-tags" aria-label="RoomSync tech tags">
-                <li>MERN</li><li>Socket.io</li><li>JWT</li><li>Razorpay</li><li>OpenStreetMap</li><li>Tailwind CSS</li>
+              <span class="work-open">OPEN LIVE <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            </a>
+            <div class="work-body">
+              <h3 class="work-title"><a href="https://room-sync11.vercel.app/" target="_blank" rel="noopener">RoomSync</a></h3>
+              <p class="work-tagline">PG and hostel accommodation finder for seekers and listers.</p>
+              <p class="work-desc">A full-stack platform that brings PG and hostel seekers and listers together, each with role-based access. Built with the MERN stack, Socket.io, JWT authentication, OpenStreetMap, Razorpay payments, Brevo SMTP and Tailwind CSS — with real-time chat, OTP email verification and a mobile-responsive interface.</p>
+              <ul class="chips">
+                <li>MERN</li><li>Socket.io</li><li>JWT</li><li>Razorpay</li><li>Brevo SMTP</li><li>OpenStreetMap</li><li>Tailwind CSS</li>
               </ul>
-              <div class="project-actions">
-                <a class="btn btn--live" href="https://room-sync11.vercel.app/" target="_blank" rel="noopener" aria-label="RoomSync live site (opens in a new tab)">
-                  Live <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-                <a class="btn btn--github" href="https://github.com/diksh648/RoomSync11" target="_blank" rel="noopener" aria-label="RoomSync on GitHub (opens in a new tab)">
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub
-                </a>
+              <div class="work-links">
+                <a class="btn-chip btn-chip--accent" href="https://room-sync11.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+                <a class="btn-chip" href="https://github.com/diksh648/RoomSync11" target="_blank" rel="noopener">GitHub <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
               </div>
             </div>
-          </article>
+          </li>
 
           <!-- 03 ChatSphere -->
-          <article class="project-card" data-reveal style="--delay:80ms">
-            <div class="project-preview project-preview--cs">
-              <span class="preview-badge">Real-time chat</span>
-              <span class="preview-index" aria-hidden="true">03</span>
-              <svg viewBox="0 0 560 350" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="cs-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e5fb"/><stop offset="1" stop-color="#d7e9fb"/></linearGradient>
-                </defs>
-                <rect width="560" height="350" fill="url(#cs-bg)"/>
-                <circle cx="76" cy="56" r="112" fill="#fff" opacity="0.35"/>
-                <circle cx="500" cy="318" r="120" fill="#b9a9f2" opacity="0.35"/>
-                <g class="drift-a">
-                  <rect x="78" y="45" width="420" height="278" rx="22" fill="#352a59" opacity="0.16"/>
-                  <rect x="70" y="36" width="420" height="278" rx="22" fill="#fffdfb"/>
-                  <path d="M 92 36 H 162 V 314 H 92 C 80 314 70 304 70 292 V 58 C 70 46 80 36 92 36 Z" fill="#2f2548"/>
-                  <circle cx="106" cy="62" r="11" fill="#f6c9be"/>
-                  <text x="106" y="66" font-size="9" font-weight="800" fill="#5b2540" text-anchor="middle">DS</text>
-                  <rect x="84" y="92" width="64" height="24" rx="9" fill="#443763"/>
-                  <circle cx="96" cy="104" r="3" fill="#7ee0c3"/>
-                  <text x="105" y="108" font-size="8.5" font-weight="800" fill="#fff6ef">Chats</text>
-                  <circle cx="92" cy="140" r="9" fill="#6e5cc4"/>
-                  <rect x="106" y="134" width="32" height="5" rx="2.5" fill="#9e92c8"/>
-                  <rect x="106" y="143" width="22" height="4" rx="2" fill="#75689f"/>
-                  <circle cx="92" cy="170" r="9" fill="#4d3e76"/>
-                  <rect x="106" y="164" width="28" height="5" rx="2.5" fill="#75689f"/>
-                  <rect x="106" y="173" width="34" height="4" rx="2" fill="#5e5189"/>
-                  <circle cx="92" cy="200" r="9" fill="#4d3e76"/>
-                  <rect x="106" y="194" width="24" height="5" rx="2.5" fill="#75689f"/>
-                  <rect x="106" y="203" width="30" height="4" rx="2" fill="#5e5189"/>
-
-                  <circle cx="194" cy="64" r="14" fill="#f5c7b9"/>
-                  <text x="194" y="68" font-size="9" font-weight="800" fill="#7a2f4a" text-anchor="middle">R</text>
-                  <text x="216" y="64" font-size="11" font-weight="800" fill="#2a1b24">Riya</text>
-                  <circle class="pulse-dot" cx="248" cy="60" r="3" fill="#42b98c"/>
-                  <text x="216" y="77" font-size="8" font-weight="600" fill="#8a7b99">online</text>
-                  <line x1="176" y1="94" x2="470" y2="94" stroke="#efe8f6" stroke-width="1.5"/>
-
-                  <rect x="188" y="110" width="150" height="38" rx="14" fill="#f4eef9"/>
-                  <text x="200" y="126" font-size="8" font-weight="800" fill="#8f7aa8">Riya</text>
-                  <text x="200" y="139" font-size="10" font-weight="700" fill="#37223f">Hey! Are we live?</text>
-                  <rect x="324" y="160" width="146" height="40" rx="14" fill="#6a59bd"/>
-                  <text x="336" y="176" font-size="8" font-weight="800" fill="#dcd4fb">You</text>
-                  <text x="336" y="190" font-size="10" font-weight="700" fill="#ffffff">Yes — Socket.io connected.</text>
-                  <rect x="188" y="212" width="132" height="38" rx="14" fill="#f4eef9"/>
-                  <text x="200" y="228" font-size="8" font-weight="800" fill="#8f7aa8">Riya</text>
-                  <text x="200" y="241" font-size="10" font-weight="700" fill="#37223f">Sending a photo…</text>
-                  <rect x="188" y="262" width="58" height="26" rx="13" fill="#ffffff" stroke="#d9d0e8"/>
-                  <circle class="typing-dot typing-dot--1" cx="203" cy="275" r="3.2" fill="#a89bcf"/>
-                  <circle class="typing-dot typing-dot--2" cx="214" cy="275" r="3.2" fill="#8d7ebb"/>
-                  <circle class="typing-dot typing-dot--3" cx="225" cy="275" r="3.2" fill="#6a59bd"/>
-                  <rect x="188" y="294" width="238" height="1.5" fill="#efe8f6"/>
-                </g>
-                <g class="drift-b">
-                  <rect x="356" y="266" width="152" height="36" rx="18" fill="#2a1b24"/>
-                  <circle cx="375" cy="284" r="10" fill="#5f8fe8"/>
-                  <path d="m 371 284 3 -6 3 5 4 -8 3 9" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="392" y="288" font-size="9.5" font-weight="800" fill="#fff7ef">Web Bluetooth check</text>
-                </g>
+          <li class="work-card reveal">
+            <a class="work-panel" href="https://chatsphere-one-kappa.vercel.app/" target="_blank" rel="noopener" aria-label="ChatSphere — open live chat app">
+              <span class="work-num">03</span>
+              <span class="work-kind">Real-time chat</span>
+              <svg class="work-art" viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M78 42h84a22 22 0 0 1 22 22v40a22 22 0 0 1-22 22h-52l-24 18v-18h-8a22 22 0 0 1-22-22V64a22 22 0 0 1 22-22Z"/>
+                <circle cx="100" cy="84" r="4.5" fill="currentColor" stroke="none"/>
+                <circle cx="124" cy="84" r="4.5" fill="currentColor" stroke="none"/>
+                <circle cx="148" cy="84" r="4.5" fill="currentColor" stroke="none"/>
+                <path d="M186 128h76a20 20 0 0 1 20 20v24a20 20 0 0 1-20 20h-8v16l-22-16h-46a20 20 0 0 1-20-20v-24a20 20 0 0 1 20-20Z"/>
+                <path d="M206 160h48M206 172h32"/>
+                <circle cx="232" cy="88" r="5" fill="currentColor" stroke="none"/>
+                <path d="M232 48a40 40 0 0 1 40 40"/>
+                <path d="M232 63a25 25 0 0 1 25 25"/>
               </svg>
-            </div>
-            <div class="project-body">
-              <div class="project-topline">
-                <span class="project-category">Real-time · MERN</span>
-                <span class="project-no" aria-hidden="true">03 / 05</span>
-              </div>
-              <h3 class="project-title">ChatSphere — Real-Time Chat Application</h3>
-              <p class="project-desc">
-                A full-stack real-time chat app with a React frontend and Socket.io messaging. Built 18 backend API routes with Express.js and MongoDB, with bcrypt password hashing and OTP email support.
-              </p>
-              <p class="project-desc">
-                Also includes a Web Bluetooth availability and device check, plus a mobile-responsive interface.
-              </p>
-              <ul class="project-tags" aria-label="ChatSphere tech tags">
-                <li>React</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>Socket.io</li><li>Web Bluetooth</li>
+              <span class="work-open">OPEN LIVE <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            </a>
+            <div class="work-body">
+              <h3 class="work-title"><a href="https://chatsphere-one-kappa.vercel.app/" target="_blank" rel="noopener">ChatSphere</a></h3>
+              <p class="work-tagline">Real-time chat app with 18 backend API routes.</p>
+              <p class="work-desc">A full-stack real-time chat app with a React frontend and Socket.io messaging. I built 18 backend API routes with Express.js and MongoDB, with bcrypt password hashing and OTP email support. It also includes a Web Bluetooth availability and device check, plus a mobile-responsive interface.</p>
+              <ul class="chips">
+                <li>React</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>Socket.io</li><li>Web Bluetooth</li><li>18 API routes</li>
               </ul>
-              <div class="project-actions">
-                <a class="btn btn--live" href="https://chatsphere-one-kappa.vercel.app/" target="_blank" rel="noopener" aria-label="ChatSphere live site (opens in a new tab)">
-                  Live <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-                <a class="btn btn--github" href="https://github.com/diksh648/Chat_Sphere" target="_blank" rel="noopener" aria-label="ChatSphere on GitHub (opens in a new tab)">
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub
-                </a>
+              <div class="work-links">
+                <a class="btn-chip btn-chip--accent" href="https://chatsphere-one-kappa.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+                <a class="btn-chip" href="https://github.com/diksh648/Chat_Sphere" target="_blank" rel="noopener">GitHub <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
               </div>
             </div>
-          </article>
+          </li>
 
           <!-- 04 AI Health Assistant -->
-          <article class="project-card" data-reveal>
-            <div class="project-preview project-preview--ah">
-              <span class="preview-badge">AI health chatbot</span>
-              <span class="preview-index" aria-hidden="true">04</span>
-              <svg viewBox="0 0 560 350" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="ah-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6efe3"/><stop offset="1" stop-color="#f0f7e8"/></linearGradient>
-                </defs>
-                <rect width="560" height="350" fill="url(#ah-bg)"/>
-                <circle cx="468" cy="86" r="124" fill="#ffffff" opacity="0.42"/>
-                <circle cx="60" cy="310" r="96" fill="#a8dfc8" opacity="0.45"/>
-                <g class="drift-a">
-                  <rect x="61" y="33" width="234" height="334" rx="30" fill="#1e5b4a" opacity="0.14"/>
-                  <rect x="54" y="24" width="234" height="334" rx="30" fill="#fffdf9"/>
-                  <rect x="138" y="38" width="66" height="8" rx="4" fill="#e7efe9"/>
-                  <circle cx="86" cy="78" r="17" fill="#1f8a70"/>
-                  <path d="M 86 86 C 86 86 77 80.5 77 74.5 A 4.8 4.8 0 0 1 86 72.5 A 4.8 4.8 0 0 1 95 74.5 C 95 80.5 86 86 86 86 Z" fill="#fff7ef"/>
-                  <text x="111" y="76" font-size="12" font-weight="800" fill="#213a32">Health Assistant</text>
-                  <circle class="pulse-dot" cx="115" cy="85" r="3" fill="#3cb98f"/>
-                  <text x="123" y="88" font-size="8" font-weight="700" fill="#6a897e">Ready to chat</text>
-                  <line x1="70" y1="106" x2="272" y2="106" stroke="#e8f0ea" stroke-width="1.5"/>
-                  <rect x="70" y="122" width="168" height="46" rx="15" fill="#e7f4ee"/>
-                  <text x="84" y="146" font-size="10" font-weight="700" fill="#345246">I've had a headache since morning.</text>
-                  <rect x="104" y="180" width="168" height="66" rx="15" fill="#1f8a70"/>
-                  <text x="118" y="203" font-size="10" font-weight="700" fill="#ffffff">Let's look at a few general</text>
-                  <text x="118" y="217" font-size="10" font-weight="700" fill="#ffffff">questions first. How long</text>
-                  <text x="118" y="231" font-size="10" font-weight="700" fill="#ffffff">has it been going on?</text>
-                  <rect x="70" y="266" width="202" height="38" rx="19" fill="#f4f7f3" stroke="#dfeae2"/>
-                  <text x="86" y="290" font-size="9.5" font-weight="600" fill="#8aa096">Ask a health question…</text>
-                  <circle cx="252" cy="285" r="13" fill="#1f8a70"/>
-                  <path d="M 247 285h10M 253 281l4 4-4 4" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </g>
-                <g class="drift-b">
-                  <rect x="320" y="88" width="210" height="104" rx="20" fill="#1e5b4a" opacity="0.12"/>
-                  <rect x="312" y="80" width="210" height="104" rx="20" fill="#fffdfa"/>
-                  <text x="330" y="106" font-size="8.5" font-weight="800" fill="#6a897e">HEART RATE · ILLUSTRATION</text>
-                  <path d="M 330 148 H 366 L 376 128 L 390 168 L 404 112 L 418 148 H 432 L 444 132 L 454 148 H 504" fill="none" stroke="#1f8a70" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path class="heart-pulse" d="M 330 148 H 366 L 376 128 L 390 168 L 404 112 L 418 148 H 432 L 444 132 L 454 148 H 504" fill="none" stroke="#ffc2ae" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle class="heart-dot" cx="446" cy="132" r="6" fill="#ff9a85"/>
-                </g>
-                <g class="drift-c">
-                  <rect x="312" y="202" width="158" height="36" rx="18" fill="#fffdfa" stroke="#d8e8df"/>
-                  <circle cx="332" cy="220" r="9" fill="#ffe1d7"/>
-                  <path d="M 332 224s-5-3.2-5-6.5a2.8 2.8 0 0 1 5-1.6 2.8 2.8 0 0 1 5 1.6c0 3.3-5 6.5-5 6.5Z" fill="#d58b72"/>
-                  <text x="348" y="224" font-size="9.5" font-weight="800" fill="#2f4a41">Plain-language answers</text>
-                  <rect x="346" y="254" width="176" height="36" rx="18" fill="#1f8a70"/>
-                  <text x="366" y="276" font-size="9.5" font-weight="800" fill="#fffaf4">Built with Groq + LangChain</text>
-                </g>
+          <li class="work-card reveal">
+            <a class="work-panel" href="https://health-chatbot-xdnkxlltq22egemy4dkhbi.streamlit.app/" target="_blank" rel="noopener" aria-label="AI Health Assistant — open live chat app">
+              <span class="work-num">04</span>
+              <span class="work-kind">Generative AI</span>
+              <svg class="work-art" viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M160 190s-70-44-70-98a40 40 0 0 1 70-25 40 40 0 0 1 70 25c0 54-70 98-70 98Z"/>
+                <path d="M98 122h28l12-28 20 56 13-28h32"/>
+                <path d="M240 38l6 16 16 6-16 6-6 16-6-16-16-6 16-6 6-16Z" fill="currentColor" stroke="none"/>
+                <circle cx="52" cy="176" r="5" fill="currentColor" stroke="none"/>
+                <path d="M216 168h32M232 152v32" stroke-dasharray="4 7"/>
               </svg>
-            </div>
-            <div class="project-body">
-              <div class="project-topline">
-                <span class="project-category">Generative AI · Python</span>
-                <span class="project-no" aria-hidden="true">04 / 05</span>
-              </div>
-              <h3 class="project-title">AI Health Assistant — Conversational Chatbot</h3>
-              <p class="project-desc">
-                An AI-powered conversational assistant that answers general health-related queries in natural language. It integrates a Groq-hosted language model using Python and LangChain, with a mobile-responsive web interface in Streamlit.
-              </p>
-              <ul class="project-tags" aria-label="AI Health Assistant tech tags">
+              <span class="work-open">OPEN LIVE <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            </a>
+            <div class="work-body">
+              <h3 class="work-title"><a href="https://health-chatbot-xdnkxlltq22egemy4dkhbi.streamlit.app/" target="_blank" rel="noopener">AI Health Assistant</a></h3>
+              <p class="work-tagline">Conversational health assistant powered by a Groq LLM.</p>
+              <p class="work-desc">An AI-powered conversational assistant that answers general health-related queries in natural language. It pairs a Groq-hosted language model with LangChain in Python and a mobile-responsive web interface built in Streamlit.</p>
+              <ul class="chips">
                 <li>Python</li><li>Streamlit</li><li>LangChain</li><li>Groq LLM</li>
               </ul>
-              <div class="project-actions">
-                <a class="btn btn--live" href="https://health-chatbot-xdnkxlltq22egemy4dkhbi.streamlit.app/" target="_blank" rel="noopener" aria-label="AI Health Assistant live site (opens in a new tab)">
-                  Live <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-                <a class="btn btn--github" href="https://github.com/diksh648/Health-Chatbot" target="_blank" rel="noopener" aria-label="AI Health Assistant on GitHub (opens in a new tab)">
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub
-                </a>
+              <div class="work-links">
+                <a class="btn-chip btn-chip--accent" href="https://health-chatbot-xdnkxlltq22egemy4dkhbi.streamlit.app/" target="_blank" rel="noopener">Live demo <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+                <a class="btn-chip" href="https://github.com/diksh648/Health-Chatbot" target="_blank" rel="noopener">GitHub <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== NUMBERS ============================== -->
+    <section class="section numbers" id="numbers" aria-labelledby="numbers-title">
+      <div class="container">
+        <p class="label reveal">(ACHIEVEMENTS)</p>
+        <h2 class="display-title reveal" id="numbers-title">NUMBERS DON'T LIE</h2>
+        <p class="section-sub reveal">Real results from real work — built, tested and shipped.</p>
+        <div class="rule" aria-hidden="true"></div>
+        <div class="stats">
+          <div class="stat reveal">
+            <span class="stat-value"><span class="stat-num" data-count="4" data-pad="2">04</span><span class="mark" aria-hidden="true">.</span></span>
+            <span class="stat-label">Projects built and shipped — all live and open source</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat-value"><span class="stat-num" data-count="2" data-pad="2">02</span><span class="mark" aria-hidden="true">.</span></span>
+            <span class="stat-label">HackerRank Gold Badges in Java and Python</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat-value"><span class="stat-num" data-count="1" data-pad="2">01</span><span class="mark" aria-hidden="true">.</span></span>
+            <span class="stat-label">NPTEL certification from IIT Kharagpur via Swayam</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat-value"><span class="stat-num" data-count="18" data-pad="2">18</span><span class="mark" aria-hidden="true">.</span></span>
+            <span class="stat-label">Backend API routes built in ChatSphere with Express.js</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TECHNICAL SKILLS ============================== -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <p class="label reveal">(SKILLS)</p>
+        <h2 class="display-title reveal" id="skills-title">TECHNICAL SKILLS</h2>
+        <p class="section-sub reveal">The languages, frameworks, data stores and AI tooling I use to take an idea from a blank file to a live product.</p>
+
+        <div class="accordion" data-accordion>
+          <article class="acc-item is-open reveal">
+            <h3 class="acc-head">
+              <button class="acc-trigger" type="button" id="skill-btn-1" aria-expanded="true" aria-controls="skill-panel-1">
+                <span class="acc-num" aria-hidden="true">01</span>
+                <span class="acc-title">Frontend Development</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="skill-panel-1" role="region" aria-labelledby="skill-btn-1">
+              <div class="acc-inner">
+                <div class="acc-content">
+                  <p>I build responsive, fast interfaces with React, Next.js and Tailwind CSS, in modern JavaScript and TypeScript.</p>
+                  <ul class="chips">
+                    <li>React</li><li>Next.js</li><li>JavaScript</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>Responsive Design</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- 05 Rift Runner -->
-          <article class="project-card" data-reveal>
-            <div class="project-preview project-preview--rr">
-              <span class="preview-badge preview-badge--light">Browser space shooter</span>
-              <span class="preview-index preview-index--light" aria-hidden="true">05</span>
-              <svg viewBox="0 0 560 350" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="rr-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#110a2c"/><stop offset="0.55" stop-color="#2b1454"/><stop offset="1" stop-color="#5a1c5d"/></linearGradient>
-                  <radialGradient id="rr-neb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff7dba" stop-opacity="0.42"/><stop offset="1" stop-color="#ff7dba" stop-opacity="0"/></radialGradient>
-                  <radialGradient id="rr-neb2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#6f7bff" stop-opacity="0.42"/><stop offset="1" stop-color="#6f7bff" stop-opacity="0"/></radialGradient>
-                  <radialGradient id="rr-engine" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8ff7ff" stop-opacity="0.9"/><stop offset="1" stop-color="#8ff7ff" stop-opacity="0"/></radialGradient>
-                </defs>
-                <rect width="560" height="350" fill="url(#rr-bg)"/>
-                <circle cx="430" cy="150" r="180" fill="url(#rr-neb)"/>
-                <circle cx="90" cy="270" r="170" fill="url(#rr-neb2)"/>
-                <g class="rr-stars" fill="#fff7ef">
-                  <circle cx="40" cy="42" r="1.5"/><circle cx="90" cy="96" r="1"/><circle cx="150" cy="34" r="1.3"/><circle cx="214" cy="70" r="1"/><circle cx="310" cy="30" r="1.5"/><circle cx="372" cy="82" r="1"/><circle cx="462" cy="40" r="1.4"/><circle cx="522" cy="102" r="1"/><circle cx="480" cy="206" r="1.3"/><circle cx="420" cy="300" r="1"/><circle cx="70" cy="170" r="1.2"/><circle cx="122" cy="236" r="1"/><circle cx="38" cy="300" r="1.4"/><circle cx="250" cy="118" r="1.1"/><circle cx="520" cy="282" r="1.2"/><circle cx="170" cy="146" r="0.9"/>
-                </g>
-                <circle cx="492" cy="112" r="34" fill="#f1a08f"/>
-                <circle cx="492" cy="112" r="34" fill="none" stroke="#ffd7c9" stroke-width="2" opacity="0.45"/>
-                <ellipse cx="492" cy="112" rx="58" ry="8" fill="none" stroke="#ffd7c9" stroke-width="2" opacity="0.35" transform="rotate(-18 492 112)"/>
-                <g class="drift-a">
-                  <!-- Enemy drones -->
-                  <g transform="translate(196 84)">
-                    <path d="M 0 20 L -26 4 L -20 -12 L 0 -4 L 20 -12 L 26 4 Z" fill="#ff8b8b"/>
-                    <path d="M -10 0 L 10 0" stroke="#5b183e" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="0" cy="6" r="5" fill="#ffe0d1"/>
-                  </g>
-                  <g transform="translate(326 76) scale(0.85)">
-                    <path d="M 0 20 L -26 4 L -20 -12 L 0 -4 L 20 -12 L 26 4 Z" fill="#ffb86b"/>
-                    <path d="M -10 0 L 10 0" stroke="#5b183e" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="0" cy="6" r="5" fill="#fff0d1"/>
-                  </g>
-                </g>
-                <g class="drift-b">
-                  <!-- Rocks -->
-                  <path d="M 92 132 l 18 -14 24 4 10 22 -12 20 -26 4 -16 -16 Z" fill="#8f7ab8"/>
-                  <path d="M 108 132 l 10 10 -8 16" fill="none" stroke="#5d4a88" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M 430 238 l 14 -12 20 4 6 18 -12 14 -20 2 -10 -12 Z" fill="#7f6aa8"/>
-                  <path d="M 430 238 l 10 8 -6 12" fill="none" stroke="#54427d" stroke-width="2" stroke-linecap="round"/>
-                </g>
-                <g class="drift-c">
-                  <!-- Guardian silhouette at top right? subtle -->
-                  <path d="M 366 42 l 16 -12 30 6 12 22 -12 20 -30 6 -16 -14 Z" fill="#c56ac2" opacity="0.85"/>
-                </g>
-                <!-- Player ship -->
-                <g class="rr-ship">
-                  <g class="rr-ship-bob">
-                    <ellipse class="rr-engine-glow" cx="280" cy="258" rx="46" ry="58" fill="url(#rr-engine)"/>
-                    <path d="M 280 236 L 265 286 L 280 274 L 295 286 Z" fill="#8ff7ff" opacity="0.8"/>
-                    <path d="M 280 158 L 304 214 L 324 252 L 298 242 L 280 252 L 262 242 L 236 252 L 256 214 Z" fill="#fff3ea"/>
-                    <path d="M 280 158 L 292 208 L 280 240 L 268 208 Z" fill="#f6c9be"/>
-                    <path d="M 256 214 L 268 226 L 262 242 L 236 252 Z" fill="#ef7d64"/>
-                    <path d="M 304 214 L 292 226 L 298 242 L 324 252 Z" fill="#ef7d64"/>
-                    <circle cx="280" cy="196" r="8" fill="#5a1c5d"/>
-                    <circle cx="278" cy="194" r="2.5" fill="#a9f6ff"/>
-                    <!-- Lasers -->
-                    <path class="rr-lasers" d="M 280 148 V 96 M 252 156 L 244 118 M 308 156 L 316 118" stroke="#a9f6ff" stroke-width="3.5" stroke-linecap="round"/>
-                  </g>
-                </g>
-                <g class="drift-a">
-                  <rect x="40" y="42" width="106" height="25" rx="12.5" fill="#fff7ef" opacity="0.12" stroke="#fff7ef" stroke-opacity="0.25"/>
-                  <text x="93" y="58.5" font-size="8.5" font-weight="800" fill="#ffe9f2" text-anchor="middle" letter-spacing="1.5">STAGE 01</text>
-                </g>
-                <g>
-                  <rect x="40" y="286" width="120" height="8" rx="4" fill="#fff7ef" opacity="0.18"/>
-                  <rect x="40" y="286" width="84" height="8" rx="4" fill="#8ff7ff"/>
-                  <text x="40" y="310" font-size="8.5" font-weight="800" fill="#bfefff" letter-spacing="1.4">FOCUS · SLOW TIME</text>
-                </g>
-                <g>
-                  <rect x="414" y="286" width="106" height="30" rx="15" fill="#fff7ef" opacity="0.12" stroke="#fff7ef" stroke-opacity="0.25"/>
-                  <text x="467" y="305" font-size="9" font-weight="800" fill="#ffe9f2" text-anchor="middle">SPACE · ROLL</text>
-                </g>
-              </svg>
-            </div>
-            <div class="project-body">
-              <div class="project-topline">
-                <span class="project-category">Arcade game · Browser</span>
-                <span class="project-no" aria-hidden="true">05 / 05</span>
+          <article class="acc-item reveal">
+            <h3 class="acc-head">
+              <button class="acc-trigger" type="button" id="skill-btn-2" aria-expanded="false" aria-controls="skill-panel-2">
+                <span class="acc-num" aria-hidden="true">02</span>
+                <span class="acc-title">Backend &amp; APIs</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="skill-panel-2" role="region" aria-labelledby="skill-btn-2">
+              <div class="acc-inner">
+                <div class="acc-content">
+                  <p>I build REST APIs and real-time features with Node.js, Express.js and Socket.io, secured with JWT authentication.</p>
+                  <ul class="chips">
+                    <li>Node.js</li><li>Express.js</li><li>RESTful APIs</li><li>API Integration</li><li>Socket.io</li><li>JWT Authentication</li><li>JSON</li><li>MongoDB</li><li>SQL</li><li>PGlite / Postgres</li>
+                  </ul>
+                </div>
               </div>
-              <h3 class="project-title">Rift Runner — Browser Space Shooter Game</h3>
-              <p class="project-desc">
-                A fast arcade space shooter in the browser. Fly down the rift with a ship that fires on its own, destroy drones and rocks, and take down the guardian at the end of each stage.
-              </p>
-              <p class="project-desc">
-                Controls: mouse, touch drag or WASD to move. Press Space or click to roll — untouchable and it destroys nearby bullets. Hold Shift or right-click to focus and slow time.
-              </p>
-              <ul class="project-tags" aria-label="Rift Runner tags">
-                <li>Browser game</li><li>Arcade shooter</li><li>Mouse · touch · WASD</li><li>Space roll</li><li>Shift slow-time</li>
-              </ul>
-              <div class="project-actions">
-                <a class="btn btn--live" href="https://rift-runner-pi.vercel.app/" target="_blank" rel="noopener" aria-label="Rift Runner live game (opens in a new tab)">
-                  Live <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-                <a class="btn btn--github" href="https://github.com/diksh648/Rift-Runner" target="_blank" rel="noopener" aria-label="Rift Runner on GitHub (opens in a new tab)">
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub
-                </a>
+            </div>
+          </article>
+
+          <article class="acc-item reveal">
+            <h3 class="acc-head">
+              <button class="acc-trigger" type="button" id="skill-btn-3" aria-expanded="false" aria-controls="skill-panel-3">
+                <span class="acc-num" aria-hidden="true">03</span>
+                <span class="acc-title">AI &amp; Data</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="skill-panel-3" role="region" aria-labelledby="skill-btn-3">
+              <div class="acc-inner">
+                <div class="acc-content">
+                  <p>I build LLM apps and chat assistants with LangChain, LangGraph and RAG, and work with machine learning and computer vision in Python.</p>
+                  <ul class="chips">
+                    <li>Python</li><li>LangChain</li><li>LangGraph</li><li>LLMs</li><li>Generative AI</li><li>RAG</li><li>TensorFlow</li><li>PyTorch</li><li>OpenCV</li><li>Pandas</li><li>NumPy</li><li>Streamlit</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="acc-item reveal">
+            <h3 class="acc-head">
+              <button class="acc-trigger" type="button" id="skill-btn-4" aria-expanded="false" aria-controls="skill-panel-4">
+                <span class="acc-num" aria-hidden="true">04</span>
+                <span class="acc-title">Tools, Cloud &amp; Core CS</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="skill-panel-4" role="region" aria-labelledby="skill-btn-4">
+              <div class="acc-inner">
+                <div class="acc-content">
+                  <p>I use Git, GitHub, Vercel and Render to ship and host projects, wire real services like Razorpay and Brevo SMTP, and keep my CS fundamentals sharp.</p>
+                  <ul class="chips">
+                    <li>Git</li><li>GitHub</li><li>VS Code</li><li>IntelliJ IDEA</li><li>Vercel</li><li>Render</li><li>Razorpay</li><li>Brevo SMTP</li><li>Google Maps API</li><li>OpenWeatherMap API</li><li>DSA</li><li>OOP</li><li>DBMS</li><li>Operating Systems</li>
+                  </ul>
+                  <p class="acc-note"><strong>AI assistants I use:</strong> Claude, ChatGPT, Gemini, GitHub Copilot, Perplexity, Cursor.</p>
+                </div>
               </div>
             </div>
           </article>
@@ -881,61 +486,257 @@
       </div>
     </section>
 
-    <!-- ============================== CERTIFICATIONS ============================== -->
-    <section class="section certifications" id="certifications" aria-labelledby="certifications-title">
-      <div class="cert-glow cert-glow--one" aria-hidden="true"></div>
-      <div class="cert-glow cert-glow--two" aria-hidden="true"></div>
+    <!-- ============================== JOURNEY ============================== -->
+    <section class="section journey" id="journey" aria-labelledby="journey-title">
       <div class="container">
-        <div class="section-head section-head--dark">
-          <div data-reveal>
-            <p class="eyebrow eyebrow--light">Certifications</p>
-            <h2 class="section-title" id="certifications-title">Proof of the <em>practice.</em></h2>
-          </div>
-          <p class="section-lede" data-reveal style="--delay:100ms">
-            Certifications and badges earned for problem-solving and skill development.
-          </p>
-        </div>
+        <p class="label reveal">(JOURNEY)</p>
+        <h2 class="display-title display-title--sm reveal" id="journey-title">EDUCATION &amp; MILESTONES</h2>
+        <p class="section-sub reveal">Where I study and what I have earned along the way.</p>
+
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-tag">Education</span>
+                <span class="tl-when">Expected 2028</span>
+              </div>
+              <h3 class="tl-title">B.Tech, Computer Science &amp; Engineering (AI &amp; ML)</h3>
+              <p class="tl-role">RD Engineering College, Ghaziabad · Dr. APJ Abdul Kalam Technical University</p>
+              <p class="tl-desc">Building strong CS fundamentals in DSA, OOP, DBMS and Operating Systems alongside machine learning, generative AI and full-stack development.</p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-tag">Certification</span>
+                <span class="tl-when">NPTEL</span>
+              </div>
+              <h3 class="tl-title">NPTEL Certification</h3>
+              <p class="tl-role">IIT Kharagpur · via Swayam</p>
+              <p class="tl-desc">Completed an NPTEL certification from IIT Kharagpur through Swayam.</p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-tag">Problem solving</span>
+                <span class="tl-when">HackerRank</span>
+              </div>
+              <h3 class="tl-title">Gold Badges in Java &amp; Python</h3>
+              <p class="tl-role">HackerRank · Problem Solving</p>
+              <p class="tl-desc">Earned two HackerRank Gold Badges in Java and Python for problem solving, plus HackerRank role and skill certifications.</p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-tag">Shipped</span>
+                <span class="tl-when">4 live projects</span>
+              </div>
+              <h3 class="tl-title">LeadLoop · RoomSync · ChatSphere · AI Health Assistant</h3>
+              <p class="tl-role">Designed, built and deployed</p>
+              <p class="tl-desc">Built four full-stack and AI projects end to end, each with a live demo and open-source code on GitHub.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== CERTIFICATIONS / HIGHLIGHTS ============================== -->
+    <section class="section certs" id="certifications" aria-labelledby="certs-title">
+      <div class="container">
+        <p class="label reveal">(HIGHLIGHTS)</p>
+        <h2 class="display-title reveal" id="certs-title">CERTIFICATIONS</h2>
+        <p class="section-sub reveal">Proof of the practice — badges and certifications earned for problem solving and consistent learning.</p>
 
         <div class="cert-grid">
-          <article class="cert-card" data-reveal>
+          <article class="cert-card reveal">
             <div class="cert-top">
-              <span class="cert-icon" aria-hidden="true"><svg class="icon"><use href="#i-medal"/></svg></span>
-              <span class="cert-chip cert-chip--gold">Gold Badge</span>
+              <span class="cert-platform">HackerRank</span>
+              <span class="cert-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></span>
             </div>
-            <p class="cert-issuer">HackerRank</p>
-            <h3 class="cert-title">Java (Problem Solving)</h3>
+            <h3 class="cert-title">Gold Badge — Java</h3>
             <p class="cert-desc">HackerRank Gold Badge in Java for problem-solving proficiency.</p>
+            <span class="cert-badge">Gold · Problem Solving</span>
           </article>
 
-          <article class="cert-card" data-reveal style="--delay:80ms">
+          <article class="cert-card reveal">
             <div class="cert-top">
-              <span class="cert-icon" aria-hidden="true"><svg class="icon"><use href="#i-medal"/></svg></span>
-              <span class="cert-chip cert-chip--gold">Gold Badge</span>
+              <span class="cert-platform">HackerRank</span>
+              <span class="cert-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></span>
             </div>
-            <p class="cert-issuer">HackerRank</p>
-            <h3 class="cert-title">Python (Problem Solving)</h3>
+            <h3 class="cert-title">Gold Badge — Python</h3>
             <p class="cert-desc">HackerRank Gold Badge in Python for problem-solving proficiency.</p>
+            <span class="cert-badge">Gold · Problem Solving</span>
           </article>
 
-          <article class="cert-card" data-reveal style="--delay:160ms">
+          <article class="cert-card reveal">
             <div class="cert-top">
-              <span class="cert-icon cert-icon--coral" aria-hidden="true"><svg class="icon"><use href="#i-medal"/></svg></span>
-              <span class="cert-chip">Certified</span>
+              <span class="cert-platform">HackerRank</span>
+              <span class="cert-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
             </div>
-            <p class="cert-issuer">HackerRank</p>
             <h3 class="cert-title">Role &amp; Skill Certifications</h3>
-            <p class="cert-desc">HackerRank role and skill certifications.</p>
+            <p class="cert-desc">HackerRank role and skill certifications for software development skills.</p>
+            <span class="cert-badge">Certified</span>
           </article>
 
-          <article class="cert-card" data-reveal style="--delay:240ms">
+          <article class="cert-card reveal">
             <div class="cert-top">
-              <span class="cert-icon cert-icon--lilac" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
-              <span class="cert-chip">NPTEL</span>
+              <span class="cert-platform">IIT Kharagpur · via Swayam</span>
+              <span class="cert-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
             </div>
-            <p class="cert-issuer">IIT Kharagpur · via Swayam</p>
             <h3 class="cert-title">NPTEL Certification</h3>
             <p class="cert-desc">NPTEL certification from IIT Kharagpur, completed via Swayam.</p>
+            <span class="cert-badge">NPTEL</span>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CODING PROFILES ============================== -->
+    <section class="section profiles" id="profiles" aria-labelledby="profiles-title">
+      <div class="container">
+        <p class="label reveal">(PROFILES)</p>
+        <h2 class="display-title reveal" id="profiles-title">CODING PROFILES</h2>
+        <p class="section-sub reveal">I practice data structures and algorithms and share my work in the open.</p>
+
+        <div class="profile-grid">
+          <a class="profile-card reveal" href="https://github.com/diksh648" target="_blank" rel="noopener">
+            <div class="profile-head">
+              <span class="profile-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></span>
+              <svg class="icon profile-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </div>
+            <h3 class="profile-name">GitHub</h3>
+            <p class="profile-handle">@diksh648</p>
+            <p class="profile-desc">Explore my repositories and open-source code for the projects on this page.</p>
+            <ul class="chips">
+              <li>LeadLoop</li><li>RoomSync</li><li>ChatSphere</li><li>AI Health Assistant</li>
+            </ul>
+            <span class="profile-link">View GitHub <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+          </a>
+
+          <a class="profile-card reveal" href="https://leetcode.com/u/Diksha_Sharma5" target="_blank" rel="noopener">
+            <div class="profile-head">
+              <span class="profile-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+              <svg class="icon profile-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </div>
+            <h3 class="profile-name">LeetCode</h3>
+            <p class="profile-handle">Diksha_Sharma5</p>
+            <p class="profile-desc">Where I practice data structures and algorithms.</p>
+            <ul class="chips">
+              <li>DSA</li><li>Java</li><li>Python</li><li>C++</li>
+            </ul>
+            <span class="profile-link">View profile <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+          </a>
+
+          <a class="profile-card reveal" href="https://www.hackerrank.com/profile/sharmaaddiksha" target="_blank" rel="noopener">
+            <div class="profile-head">
+              <span class="profile-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></span>
+              <svg class="icon profile-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </div>
+            <h3 class="profile-name">HackerRank</h3>
+            <p class="profile-handle">sharmaaddiksha</p>
+            <p class="profile-desc">Two Gold Badges in Java and Python, plus role and skill certifications.</p>
+            <ul class="chips">
+              <li>Java</li><li>Python</li><li>Problem Solving</li><li>Certifications</li>
+            </ul>
+            <span class="profile-link">View profile <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq-grid">
+          <div class="faq-intro">
+            <p class="label reveal">(FAQ)</p>
+            <h2 class="display-title reveal" id="faq-title">FAQ</h2>
+            <p class="section-sub reveal">Got specific questions? <a href="#contact">Contact me</a> or email <a href="mailto:sharmaaddiksha@gmail.com">sharmaaddiksha@gmail.com</a>.</p>
+          </div>
+
+          <div class="accordion accordion--faq" data-accordion>
+            <article class="acc-item is-open reveal">
+              <h3 class="acc-head">
+                <button class="acc-trigger" type="button" id="faq-btn-1" aria-expanded="true" aria-controls="faq-panel-1">
+                  <span class="acc-title">Who is Diksha Sharma and what does she study?</span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+                <div class="acc-inner">
+                  <div class="acc-content">
+                    <p>Diksha Sharma is a Full Stack Developer, AI/ML Engineer and Software Engineer from Ghaziabad, Uttar Pradesh, India. She studies B.Tech in Computer Science &amp; Engineering (AI &amp; ML) at RD Engineering College, Ghaziabad, under Dr. APJ Abdul Kalam Technical University, with graduation expected in 2028.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="acc-item reveal">
+              <h3 class="acc-head">
+                <button class="acc-trigger" type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
+                  <span class="acc-title">What projects has Diksha Sharma built?</span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+                <div class="acc-inner">
+                  <div class="acc-content">
+                    <p>She built LeadLoop (a chat-to-CRM lead bot with Next.js, TypeScript, PGlite / Postgres and the WhatsApp Cloud API), RoomSync (a MERN stack PG and hostel finder with Socket.io, JWT and Razorpay), ChatSphere (a real-time chat app with React, Socket.io, Web Bluetooth and 18 API routes) and the AI Health Assistant (Python, Streamlit, LangChain and a Groq LLM). All four are live and open source.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="acc-item reveal">
+              <h3 class="acc-head">
+                <button class="acc-trigger" type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
+                  <span class="acc-title">What are her technical skills?</span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+                <div class="acc-inner">
+                  <div class="acc-content">
+                    <p>Languages: Java, Python, JavaScript, TypeScript, C++ and SQL. Web: React, Next.js, Node.js, Express.js, MongoDB, RESTful APIs, Socket.io, JWT, HTML5, CSS3 and Tailwind CSS. AI and data: OpenCV, LangChain, LangGraph, TensorFlow, PyTorch, Pandas, NumPy, LLMs, Generative AI and RAG. Tools: Git, GitHub, VS Code, IntelliJ IDEA, Vercel and Render.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="acc-item reveal">
+              <h3 class="acc-head">
+                <button class="acc-trigger" type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4">
+                  <span class="acc-title">What certifications has she earned?</span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+                <div class="acc-inner">
+                  <div class="acc-content">
+                    <p>Two HackerRank Gold Badges in Java and Python for problem solving, HackerRank role and skill certifications, and an NPTEL certification from IIT Kharagpur completed via Swayam.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="acc-item reveal">
+              <h3 class="acc-head">
+                <button class="acc-trigger" type="button" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5">
+                  <span class="acc-title">How can I contact Diksha Sharma?</span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+                <div class="acc-inner">
+                  <div class="acc-content">
+                    <p>Email <a href="mailto:sharmaaddiksha@gmail.com">sharmaaddiksha@gmail.com</a>, call or message <a href="tel:+918595001648">+91 85950 01648</a>, or connect on LinkedIn and GitHub. Her resume is also available to download from this site.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -943,121 +744,86 @@
     <!-- ============================== CONTACT ============================== -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact-panel" data-reveal>
-          <div class="contact-shape contact-shape--one" aria-hidden="true"></div>
-          <div class="contact-shape contact-shape--two" aria-hidden="true"></div>
+        <p class="label reveal">(CONTACT)</p>
+        <h2 class="display-title reveal" id="contact-title">LET'S WORK TOGETHER</h2>
+        <p class="contact-lead reveal">I'm based in Ghaziabad, Uttar Pradesh, India. Get in touch about a project, an internship or a role — email is the fastest way to reach me.</p>
 
-          <div class="contact-main">
-            <p class="eyebrow eyebrow--light">Contact</p>
-            <h2 class="section-title" id="contact-title">Have an idea? <em>Let's build it.</em></h2>
-            <p class="contact-lede">
-              Have a project, a role or a question? Email me or connect with me on LinkedIn.
-            </p>
+        <figure class="contact-visual reveal">
+          <picture>
+            <source srcset="assets/eyes-wide.webp" type="image/webp">
+            <img src="assets/eyes-wide.jpg" width="1200" height="515" alt="Wide close-up of Diksha Sharma's eyes and eyebrows" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="hero-chip"><span class="chip-dot" aria-hidden="true"></span>Open to work · Ghaziabad, IN</figcaption>
+        </figure>
 
-            <div class="contact-email-row">
-              <a class="contact-email" href="mailto:sharmaaddiksha@gmail.com">sharmaaddiksha@gmail.com</a>
-              <button class="copy-btn" id="copyEmail" type="button" data-email="sharmaaddiksha@gmail.com" aria-label="Copy email address to clipboard">
-                <svg class="icon copy-icon" aria-hidden="true"><use href="#i-copy"/></svg>
-                <svg class="icon check-icon" aria-hidden="true"><use href="#i-check"/></svg>
-                <span class="copy-label">Copy email</span>
-              </button>
-            </div>
-            <p class="sr-only" id="copyStatus" aria-live="polite"></p>
-
-            <div class="contact-actions">
-              <a class="btn btn--cream" href="mailto:sharmaaddiksha@gmail.com">
-                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email me
-              </a>
-              <a class="btn btn--outline-light" href="https://www.linkedin.com/in/diksha-sharma-b41197361" target="_blank" rel="noopener">
-                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn
-                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-              </a>
-              <a class="btn btn--outline-light" href="resume.pdf" target="_blank" rel="noopener">
-                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download resume
-              </a>
-            </div>
-          </div>
-
-          <div class="contact-side">
-            <p class="contact-side-title">Reach me directly</p>
-            <ul class="contact-list">
-              <li>
-                <a href="mailto:sharmaaddiksha@gmail.com">
-                  <span class="contact-list-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
-                  <span class="contact-list-text"><span class="contact-list-label">Email</span><span class="contact-list-value">sharmaaddiksha@gmail.com</span></span>
-                  <svg class="icon contact-list-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/diksha-sharma-b41197361" target="_blank" rel="noopener">
-                  <span class="contact-list-icon" aria-hidden="true"><svg class="icon"><use href="#i-linkedin"/></svg></span>
-                  <span class="contact-list-text"><span class="contact-list-label">LinkedIn</span><span class="contact-list-value">linkedin.com/in/diksha-sharma-b41197361</span></span>
-                  <svg class="icon contact-list-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </li>
-              <li>
-                <a href="tel:+918595001648">
-                  <span class="contact-list-icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
-                  <span class="contact-list-text"><span class="contact-list-label">Phone</span><span class="contact-list-value">8595001648</span></span>
-                  <svg class="icon contact-list-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </li>
-              <li>
-                <div class="contact-list-row">
-                  <span class="contact-list-icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
-                  <span class="contact-list-text"><span class="contact-list-label">Location</span><span class="contact-list-value">Ghaziabad, Uttar Pradesh, India</span></span>
-                </div>
-              </li>
-              <li>
-                <a href="https://github.com/diksh648" target="_blank" rel="noopener">
-                  <span class="contact-list-icon" aria-hidden="true"><svg class="icon"><use href="#i-github"/></svg></span>
-                  <span class="contact-list-text"><span class="contact-list-label">GitHub</span><span class="contact-list-value">github.com/diksh648</span></span>
-                  <svg class="icon contact-list-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </li>
-              <li>
-                <a href="resume.pdf" target="_blank" rel="noopener">
-                  <span class="contact-list-icon" aria-hidden="true"><svg class="icon"><use href="#i-download"/></svg></span>
-                  <span class="contact-list-text"><span class="contact-list-label">Resume</span><span class="contact-list-value">Open PDF resume</span></span>
-                  <svg class="icon contact-list-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </li>
-            </ul>
+        <div class="contact-actions reveal">
+          <a class="btn-main btn-main--solid" href="mailto:sharmaaddiksha@gmail.com">
+            <span>sharmaaddiksha@gmail.com</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+          </a>
+          <div class="contact-btns">
+            <a class="btn-ghost" href="https://www.linkedin.com/in/diksha-sharma-b41197361" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-linkedin"/></svg><span>LINKEDIN</span></a>
+            <a class="btn-ghost" href="https://github.com/diksh648" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-github"/></svg><span>GITHUB</span></a>
+            <a class="btn-ghost" href="Diksha_Sharma_Resume.pdf" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg><span>RESUME</span></a>
           </div>
         </div>
+
+        <ul class="contact-facts reveal">
+          <li><span>Email</span><a href="mailto:sharmaaddiksha@gmail.com">sharmaaddiksha@gmail.com</a></li>
+          <li><span>Phone</span><a href="tel:+918595001648">+91 85950 01648</a></li>
+          <li><span>Location</span><strong>Ghaziabad, Uttar Pradesh, India</strong></li>
+        </ul>
       </div>
     </section>
   </main>
 
+  <!-- ============================== FOOTER ============================== -->
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand brand--footer" href="#home" aria-label="Diksha Sharma — back to top">
-          <span class="brand-mark" aria-hidden="true">D<span>.</span></span>
-          <span class="brand-name">Diksha Sharma</span>
-        </a>
-        <p>Full Stack Developer · AI/ML Engineer · Software Engineer</p>
+        <a class="logo" href="#top" aria-label="Diksha Sharma — back to top">DIKSHA<span class="logo-dot">.</span></a>
+        <p>Full Stack Developer · AI/ML Engineer · Software Engineer. Based in Ghaziabad, Uttar Pradesh, India.</p>
       </div>
-
-      <nav class="footer-nav" aria-label="Footer navigation">
+      <nav class="footer-col" aria-label="Pages">
+        <h4>Pages</h4>
         <a href="#about">About</a>
+        <a href="#work">Work</a>
         <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#certifications">Certifications</a>
+        <a href="#journey">Journey</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
-
-      <div class="footer-social">
-        <a href="mailto:sharmaaddiksha@gmail.com" aria-label="Email Diksha Sharma"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
-        <a href="https://www.linkedin.com/in/diksha-sharma-b41197361" target="_blank" rel="noopener" aria-label="Diksha Sharma on LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-        <a href="https://github.com/diksh648" target="_blank" rel="noopener" aria-label="Diksha Sharma on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
-        <a href="resume.pdf" target="_blank" rel="noopener" aria-label="Open Diksha Sharma's resume PDF"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/diksh648" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/diksha-sharma-b41197361" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://leetcode.com/u/Diksha_Sharma5" target="_blank" rel="noopener">LeetCode</a>
+        <a href="https://www.hackerrank.com/profile/sharmaaddiksha" target="_blank" rel="noopener">HackerRank</a>
+        <a href="Diksha_Sharma_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:sharmaaddiksha@gmail.com">sharmaaddiksha@gmail.com</a>
+        <a href="tel:+918595001648">+91 85950 01648</a>
+        <a href="#contact">Let's work together</a>
       </div>
     </div>
     <div class="container footer-bottom">
       <p>© <span id="year">2026</span> Diksha Sharma. All rights reserved.</p>
-      <a class="back-top" href="#home">Back to top <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-u"/></svg></a>
+      <a href="#top">BACK TO TOP <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
     </div>
   </footer>
+
+  <!-- Orange marquee band -->
+  <div class="band" aria-hidden="true">
+    <div class="band-track">
+      <div class="band-group">
+        <span>Let's build something</span><em>✦</em><span>Open to work</span><em>✦</em><span>Let's build something</span><em>✦</em><span>Open to work</span><em>✦</em>
+      </div>
+      <div class="band-group">
+        <span>Let's build something</span><em>✦</em><span>Open to work</span><em>✦</em><span>Let's build something</span><em>✦</em><span>Open to work</span><em>✦</em>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
