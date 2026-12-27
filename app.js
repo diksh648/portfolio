@@ -189,6 +189,113 @@
     });
   });
 
+  /* ---------- GitHub repositories (live) ---------- */
+  var ghGrid = document.getElementById('ghGrid');
+  if (ghGrid) {
+    var GH_USER = 'diksh648';
+    var GH_SHOW = 6;
+    var LANG_COLORS = {
+      JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572a5', HTML: '#e34c26',
+      CSS: '#563d7c', Java: '#b07219', 'Jupyter Notebook': '#da5b0b', C: '#555555', 'C++': '#f34b7d'
+    };
+    var ghAll = document.getElementById('ghAll');
+    var ghNote = document.getElementById('ghNote');
+    var ghCountEl = document.getElementById('ghCount');
+
+    var ghText = function (id, value) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = String(value);
+    };
+    var esc = function (s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      });
+    };
+    var fmtDay = function (iso) {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      try {
+        return new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d);
+      } catch (e) {
+        return d.toISOString().slice(0, 10);
+      }
+    };
+    var timeAgo = function (iso) {
+      var t = new Date(iso).getTime();
+      if (isNaN(t)) return '';
+      var days = Math.floor((Date.now() - t) / 86400000);
+      if (days <= 0) return 'today';
+      if (days === 1) return 'yesterday';
+      if (days < 30) return days + ' days ago';
+      var months = Math.floor(days / 30.44);
+      if (months < 12) return months === 1 ? '1 month ago' : months + ' months ago';
+      var years = Math.floor(months / 12);
+      return years === 1 ? '1 year ago' : years + ' years ago';
+    };
+    var ghCardHtml = function (repo) {
+      var lang = repo.language;
+      var langHtml = lang
+        ? '<span class="gh-lang"><i class="gh-dot" style="background:' + esc(LANG_COLORS[lang] || '#8e8e8e') + '" aria-hidden="true"></i>' + esc(lang) + '</span>'
+        : '<span class="gh-lang">No language</span>';
+      var starHtml = repo.stargazers_count
+        ? '<span class="gh-star"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>' + esc(repo.stargazers_count) + '</span>'
+        : '';
+      return '<li class="gh-card">' +
+        '<a class="gh-card-head" href="' + esc(repo.html_url) + '" target="_blank" rel="noopener">' +
+        '<svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>' +
+        '<span class="gh-repo-name">' + esc(repo.name) + '</span>' +
+        '<svg class="icon gh-arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>' +
+        '</a>' +
+        '<p class="gh-desc">' + (repo.description ? esc(repo.description) : 'No description yet.') + '</p>' +
+        '<div class="gh-meta">' + langHtml + starHtml + '<span>Updated ' + esc(timeAgo(repo.pushed_at)) + '</span></div>' +
+        '</li>';
+    };
+    var ghRender = function (data) {
+      var own = data.filter(function (r) {
+        return r && r.name && !r.fork && r.name.toLowerCase() !== GH_USER;
+      });
+      if (!own.length) return;
+      own.sort(function (a, b) {
+        return new Date(b.pushed_at || 0).getTime() - new Date(a.pushed_at || 0).getTime();
+      });
+      var top = own.slice(0, GH_SHOW);
+      ghGrid.innerHTML = top.map(ghCardHtml).join('');
+      var stars = 0;
+      var langs = {};
+      own.forEach(function (r) {
+        stars += r.stargazers_count || 0;
+        if (r.language) langs[r.language] = 1;
+      });
+      ghText('ghRepos', own.length);
+      ghText('ghStars', stars);
+      ghText('ghLangs', Object.keys(langs).length);
+      ghText('ghLast', fmtDay(own[0].pushed_at));
+      if (ghCountEl) ghCountEl.textContent = '(' + String(top.length).padStart(2, '0') + ')';
+      if (ghAll) {
+        ghAll.href = 'https://github.com/' + GH_USER + '?tab=repositories';
+        ghAll.firstChild.textContent = 'All ' + own.length + ' repositories ';
+      }
+      if (ghNote) {
+        ghNote.textContent = 'Live from GitHub — refreshed each time this page loads.';
+        ghNote.classList.add('is-live');
+      }
+    };
+
+    if ('fetch' in window) {
+      fetch('https://api.github.com/users/' + GH_USER + '/repos?per_page=100&sort=pushed', {
+        headers: { Accept: 'application/vnd.github+json' }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('GitHub ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (Array.isArray(data)) ghRender(data);
+        })
+        .catch(function () { /* keep the saved snapshot */ });
+    }
+  }
+
   /* ---------- Hero portrait tilt ---------- */
   var visual = document.getElementById('heroVisual');
   if (visual && finePointer.matches && !reduceMotion.matches) {
