@@ -885,7 +885,7 @@ body.menu-open .site-header {
   .hero { padding-top: 30px; padding-bottom: 52px; }
   .hero-top { margin-bottom: 32px; }
   .hero-title { font-size: clamp(4rem, 7.2vw, 6.4rem); margin-bottom: 30px; }
-  .hero-visual { width: min(100%, 500px); margin-bottom: 26px; }
+  .hero-visual { width: min(100%, 480px); margin-bottom: 26px; }
   .hero-sub { margin-bottom: 24px; }
   .hero-cta { margin-bottom: 30px; }
 }
@@ -1249,7 +1249,7 @@ body.menu-open .site-header {
 .contact-visual {
   grid-area: visual;
   position: relative;
-  aspect-ratio: 2.25 / 1;
+  aspect-ratio: 2.33 / 1;
   margin: 0;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
