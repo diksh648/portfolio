@@ -1,0 +1,28 @@
+name: Apply site update
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and verify site archive
+        run: |
+          curl -fsSL -o /tmp/site.zip https://envs.sh/U8qbzgP1.zip
+          echo "0cc98d4449261c33b02d4c58e2fa4d6e4cf048ad38b8b11872e6ae85b62e30d5  /tmp/site.zip" | sha256sum -c -
+      - name: Unzip over site files
+        run: unzip -o /tmp/site.zip -d .
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html styles.css app.js Diksha_Sharma_Resume.pdf assets
+          git commit -m "Polish intro scroll lock on full width" || echo "no changes"
+          git rm -q .github/workflows/apply-site.yml
+          git commit -m "Remove temporary deploy workflow"
+          git push origin HEAD:main
