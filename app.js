@@ -12,11 +12,15 @@
   var intro = document.getElementById('intro');
   if (intro && root.classList.contains('intro-on')) {
     document.body.classList.add('intro-lock');
-    var introEnd = function () {
+    var introUnlock = function () {
       document.body.classList.remove('intro-lock');
+    };
+    var introEnd = function () {
+      introUnlock();
       if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
       intro = null;
     };
+    window.setTimeout(introUnlock, 1700);
     window.setTimeout(introEnd, 2650);
     window.addEventListener('pageshow', function (ev) {
       if (ev.persisted) introEnd();
