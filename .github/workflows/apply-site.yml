@@ -18,7 +18,7 @@ jobs:
         run: |
           rm -rf /tmp/site && mkdir /tmp/site
           unzip -o /tmp/site.zip -d /tmp/site
-          rsync -a --delete --exclude='.github' /tmp/site/ ./
+          rsync -a --delete --exclude='.git' --exclude='.github' /tmp/site/ ./
       - name: Commit site
         run: |
           git config user.name "github-actions[bot]"
