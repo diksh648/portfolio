@@ -638,3 +638,29 @@
     }
   }
 })();
+
+/* Card-over-card stacking for the work (project) cards */
+(function () {
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.work-card'));
+  if (!cards.length) return;
+  if (reduceMotion) return;
+  var stickyTop = 96;
+  var raf = null;
+  function update() {
+    raf = null;
+    cards.forEach(function (card, i) {
+      var next = cards[i + 1];
+      if (!next) { card.classList.remove('is-covered'); return; }
+      var nextTop = next.getBoundingClientRect().top;
+      card.classList.toggle('is-covered', nextTop <= stickyTop + 6);
+    });
+  }
+  function onScroll() {
+    if (raf) return;
+    raf = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
