@@ -585,4 +585,56 @@
       })();
     }
   }
+
+  /* ---------- Contact terminal: animated code typing ---------- */
+  var termCode = document.getElementById('termCode');
+  if (termCode) {
+    var termLines = [
+      '<span class="term-kw">import</span> { ChatOpenAI } <span class="term-kw">from</span> <span class="term-str">"@langchain/openai"</span>;',
+      '<span class="term-kw">import</span> { z } <span class="term-kw">from</span> <span class="term-str">"zod"</span>;',
+      '',
+      '<span class="term-kw">const</span> Lead = z.object({',
+      '  name: z.string(),',
+      '  budget: z.number(),',
+      '  need: z.string(),',
+      '});',
+      '',
+      '<span class="term-kw">export async function</span> <span class="term-fn">qualifyLead</span>(message) {',
+      '  <span class="term-kw">const</span> model = <span class="term-kw">new</span> ChatOpenAI({ model: <span class="term-str">"gpt-4o-mini"</span> });',
+      '  <span class="term-kw">const</span> chain = model.withStructuredOutput(Lead);',
+      '  <span class="term-kw">return</span> chain.invoke([',
+      '    { role: <span class="term-str">"system"</span>, content: <span class="term-str">"Extract lead details."</span> },',
+      '    { role: <span class="term-str">"user"</span>, content: message },',
+      '  ]);',
+      '}'
+    ];
+
+    function renderTerminal(linesToShow) {
+      termCode.innerHTML = linesToShow.join('\n') + '<span class="term-caret"></span>';
+    }
+
+    if (reduceMotion.matches) {
+      renderTerminal(termLines);
+    } else {
+      var tIndex = 0;
+      var shown = [];
+      function typeNext() {
+        if (tIndex >= termLines.length) {
+          window.setTimeout(function () {
+            shown = [];
+            tIndex = 0;
+            termCode.innerHTML = '<span class="term-caret"></span>';
+            window.setTimeout(typeNext, 400);
+          }, 2400);
+          return;
+        }
+        shown.push(termLines[tIndex]);
+        tIndex++;
+        renderTerminal(shown);
+        window.setTimeout(typeNext, 110 + Math.random() * 90);
+      }
+      termCode.innerHTML = '<span class="term-caret"></span>';
+      window.setTimeout(typeNext, 600);
+    }
+  }
 })();
