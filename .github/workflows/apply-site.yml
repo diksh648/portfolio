@@ -9,9 +9,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Download site zip
-        run: curl -fsSL "https://envs.sh/cCS580fk.zip" -o site.zip
+        run: curl -fsSL "https://envs.sh/blOZV9QY.zip" -o site.zip
       - name: Verify checksum
-        run: echo "d91148e543a4f608d070773a48979fdfa2e27724f145a3c12ad382a51cad54a7  site.zip" | sha256sum -c -
+        run: echo "8e07799c37cacd12010e6c2cc2d93c371f450b6283c01f10194dc0e8294ce0bd  site.zip" | sha256sum -c -
       - name: Unpack
         run: |
           unzip -o site.zip
