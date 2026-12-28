@@ -1,0 +1,31 @@
+name: Apply site update
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download site zip
+        run: curl -fsSL "https://envs.sh/cCS580fk.zip" -o site.zip
+      - name: Verify checksum
+        run: echo "d91148e543a4f608d070773a48979fdfa2e27724f145a3c12ad382a51cad54a7  site.zip" | sha256sum -c -
+      - name: Unpack
+        run: |
+          unzip -o site.zip
+          rm -f site.zip
+      - name: Commit site changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update site: card-over-card work stacking" || echo "nothing to commit"
+      - name: Remove workflow
+        run: |
+          rm -f .github/workflows/apply-site.yml
+          git add -A
+          git commit -m "Remove temporary workflow" || echo "nothing to commit"
+      - name: Push
+        run: git push origin main
