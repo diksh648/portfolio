@@ -458,4 +458,131 @@
       visual.style.setProperty('--rx', '0deg');
     });
   }
+
+  /* ---------- Hero canvas: animated particle field ---------- */
+  var heroCanvas = document.getElementById('heroCanvas');
+  if (heroCanvas) {
+    var cctx = heroCanvas.getContext('2d');
+    var cw = 0, ch = 0, cdpr = 1;
+    var pointer = { x: 0, y: 0, active: false };
+    var COUNT = reduceMotion.matches ? 28 : 72;
+    var particles = [];
+
+    function resizeCanvas() {
+      cdpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = heroCanvas.clientWidth || 1;
+      ch = heroCanvas.clientHeight || 1;
+      heroCanvas.width = Math.round(cw * cdpr);
+      heroCanvas.height = Math.round(ch * cdpr);
+      cctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+      if (!particles.length) {
+        for (var i = 0; i < COUNT; i++) {
+          particles.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: 1.2 + Math.random() * 1.6,
+            a: 0.35 + Math.random() * 0.45
+          });
+        }
+      }
+      pointer.x = cw / 2;
+      pointer.y = ch / 2;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    heroCanvas.addEventListener('pointermove', function (ev) {
+      var r = heroCanvas.getBoundingClientRect();
+      pointer.x = ev.clientX - r.left;
+      pointer.y = ev.clientY - r.top;
+      pointer.active = true;
+    });
+    heroCanvas.addEventListener('pointerleave', function () {
+      pointer.active = false;
+    });
+
+    var LINK_DIST = 110;
+    function drawFrame() {
+      cctx.clearRect(0, 0, cw, ch);
+
+      // soft radial glow in the centre
+      var g = cctx.createRadialGradient(cw * 0.5, ch * 0.5, 0, cw * 0.5, ch * 0.5, Math.max(cw, ch) * 0.62);
+      g.addColorStop(0, 'rgba(255, 73, 37, 0.16)');
+      g.addColorStop(0.45, 'rgba(255, 73, 37, 0.05)');
+      g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      cctx.fillStyle = g;
+      cctx.fillRect(0, 0, cw, ch);
+
+      // update particles
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        if (pointer.active) {
+          var dx = pointer.x - p.x;
+          var dy = pointer.y - p.y;
+          var d = Math.hypot(dx, dy) || 1;
+          if (d < 120) {
+            p.vx += (dx / d) * 0.012;
+            p.vy += (dy / d) * 0.012;
+          }
+        }
+        // gentle drift toward centre
+        p.vx += (cw * 0.5 - p.x) * 0.00002;
+        p.vy += (ch * 0.5 - p.y) * 0.00002;
+        p.vx *= 0.985;
+        p.vy *= 0.985;
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) { p.x = 0; p.vx *= -0.6; }
+        if (p.x > cw) { p.x = cw; p.vx *= -0.6; }
+        if (p.y < 0) { p.y = 0; p.vy *= -0.6; }
+        if (p.y > ch) { p.y = ch; p.vy *= -0.6; }
+      }
+
+      // links
+      cctx.lineWidth = 1;
+      for (var i = 0; i < particles.length; i++) {
+        for (var j = i + 1; j < particles.length; j++) {
+          var a = particles[i], b = particles[j];
+          var dd = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dd < LINK_DIST) {
+            var alpha = (1 - dd / LINK_DIST) * 0.22;
+            cctx.strokeStyle = 'rgba(255, 106, 72, ' + alpha.toFixed(3) + ')';
+            cctx.beginPath();
+            cctx.moveTo(a.x, a.y);
+            cctx.lineTo(b.x, b.y);
+            cctx.stroke();
+          }
+        }
+      }
+
+      // particles
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        cctx.fillStyle = 'rgba(244, 244, 242, ' + p.a.toFixed(3) + ')';
+        cctx.beginPath();
+        cctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        cctx.fill();
+      }
+
+      // bright core
+      var core = cctx.createRadialGradient(cw * 0.5, ch * 0.5, 0, cw * 0.5, ch * 0.5, 46);
+      core.addColorStop(0, 'rgba(255, 73, 37, 0.85)');
+      core.addColorStop(0.5, 'rgba(255, 73, 37, 0.25)');
+      core.addColorStop(1, 'rgba(255, 73, 37, 0)');
+      cctx.fillStyle = core;
+      cctx.beginPath();
+      cctx.arc(cw * 0.5, ch * 0.5, 46, 0, Math.PI * 2);
+      cctx.fill();
+    }
+
+    drawFrame();
+    if (!reduceMotion.matches) {
+      (function loop() {
+        drawFrame();
+        window.requestAnimationFrame(loop);
+      })();
+    }
+  }
 })();
