@@ -1,4 +1,6 @@
 name: Apply site
+permissions:
+  contents: write
 on:
   workflow_dispatch:
 jobs:
