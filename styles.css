@@ -2445,13 +2445,15 @@ button {
    Certifications
    ========================================================================== */
 
-.certifications {
+.certifications,
+.problem-solving {
   overflow: hidden;
   background: #251621;
   color: #fff5ee;
 }
 
-.certifications::before {
+.certifications::before,
+.problem-solving::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -2490,7 +2492,8 @@ button {
   animation: ambientDriftA 26s ease-in-out infinite alternate-reverse;
 }
 
-.certifications .container {
+.certifications .container,
+.problem-solving .container {
   z-index: 1;
 }
 
